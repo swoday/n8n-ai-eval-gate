@@ -1,0 +1,6 @@
+== 2026-12-11 10:11:19 GMT npm run build
+
+> n8n-ai-eval-gate@0.1.0 build
+> tsc -p .
+
+== exit 0

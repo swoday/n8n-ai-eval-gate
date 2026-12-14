@@ -1,0 +1,14 @@
+Thu Dec 10 09:01:02 GMT 2026
+apt rc=0
+ii  docker.io      26.1.5+dfsg1-9+deb13u1+b1 amd64        Linux container runtime
+ii  make           4.4.1-2                   amd64        utility for directing compilation
+docker server 26.1.5+dfsg1
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pulling fs layer
+4f55086f7dd0: Verifying Checksum
+4f55086f7dd0: Download complete
+4f55086f7dd0: Pull complete
+Digest: sha256:d773b3043ff195081ca084bcc8fa6864d64eb87ae53025ef26286eb397ef89f9
+Status: Downloaded newer image for hello-world:latest
+privileged run OK

@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: eval-gate-metrics
+  namespace: eval-gate
+  labels:
+    release: kp-stack
+    app.kubernetes.io/name: eval-gate
+    app.kubernetes.io/part-of: n8n-ai-eval-gate
+spec:
+  namespaceSelector:
+    matchNames:
+      - eval-gate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eval-gate
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s

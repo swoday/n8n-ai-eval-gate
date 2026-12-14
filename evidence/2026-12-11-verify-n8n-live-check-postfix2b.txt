@@ -1,0 +1,23 @@
+== 2026-12-11 10:36:47 GMT bash scripts/n8n-live-check.sh (after the maintainer terminating-pod fix)
+=== Waiting for deployment/n8n-main in namespace 'n8n' ===
+deployment "n8n-main" successfully rolled out
+Using main pod: n8n-main-65f75bc498-697jt
+=== Copying, importing, and publishing <local path> ===
+Postgres 16 is outside the supported range and receives compatibility support only. Upgrade to Postgres 17 or newer.
+Acquiring database migration lock...
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Successfully imported 1 workflow.
+Postgres 16 is outside the supported range and receives compatibility support only. Upgrade to Postgres 17 or newer.
+Acquiring database migration lock...
+[license SDK] Skipping renewal on init: renewOnInit is disabled in config
+[license SDK] Skipping renewal on init: license cert is not initialized
+Publishing workflow with ID: evalSupportClassifier01 (current version)
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+=== Probing live webhook /webhook/eval-support-classifier ===
+Webhook probe HTTP status: 404
+{"code":404,"message":"The requested webhook \"POST eval-support-classifier\" is not registered.","hint":"The workflow must be active for a production URL to run successfully. You can activate the workflow using the toggle in the top-right of the editor. Note that unlike test URL calls, production URL calls aren't shown on the canvas (only in the executions list)"}Webhook not yet mounted; restarting deployment/n8n-main so published routes register...
+deployment.apps/n8n-main restarted
+Waiting for deployment "n8n-main" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "n8n-main" rollout to finish: 1 old replicas are pending termination...

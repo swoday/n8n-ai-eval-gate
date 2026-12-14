@@ -1,0 +1,162 @@
+./tests/obs/o01-prometheus-target.sh
+=== o01-prometheus-target: 2026-12-10T09:36:03Z ===
+Starting port-forward for svc/kp-stack-prometheus (127.0.0.1:19091:9090)...
+Prometheus port-forward ready on attempt 2/30.
+
+--- Polling Prometheus /api/v1/targets for eval-gate (namespace=eval-gate, up to 120s) ---
+Target eval-gate ready on poll attempt 1/40.
+Found 1 active target(s) in namespace=eval-gate:
+{"health":"up","scrapeUrl":"http://10.42.0.9:9464/metrics","lastScrape":"2026-12-10T09:35:50.817618855Z","lastError":"","labels":{"container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","service":"eval-gate"}}
+
+--- Querying up{namespace="eval-gate"} ---
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "up",
+          "container": "eval-gate",
+          "endpoint": "metrics",
+          "instance": "10.42.0.9:9464",
+          "job": "eval-gate",
+          "namespace": "eval-gate",
+          "pod": "eval-gate-859c49f79-4rpvh",
+          "service": "eval-gate"
+        },
+        "value": [
+          1796895364.456,
+          "1"
+        ]
+      }
+    ]
+  }
+}
+
+PASS: o01-prometheus-target verified eval-gate Prometheus target health==up and up{namespace="eval-gate"}==1
+./tests/obs/o02-eval-metrics.sh
+=== o02-eval-metrics: 2026-12-10T09:36:04Z ===
+Starting port-forward for svc/kp-stack-prometheus (127.0.0.1:19092:9090)...
+Prometheus port-forward ready on attempt 2/30.
+
+--- Polling Prometheus /api/v1/query for all 10 eval_* series (up to 120s) ---
+All 10 eval metrics populated on poll attempt 1/40.
+
+--- Metric query results ---
+>> eval_pass_rate: OK (series=1)
+   {"__name__":"eval_pass_rate","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 1
+>> eval_cost_usd: OK (series=1)
+   {"__name__":"eval_cost_usd","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","pricing":"mock","scenario":"baseline","service":"eval-gate","suite":"golden"} => 0.0031066000000000006
+>> eval_tokens_total: OK (series=2)
+   {"__name__":"eval_tokens_total","container":"eval-gate","direction":"input","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","pricing":"mock","scenario":"baseline","service":"eval-gate","suite":"golden"} => 6650
+   {"__name__":"eval_tokens_total","container":"eval-gate","direction":"output","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","pricing":"mock","scenario":"baseline","service":"eval-gate","suite":"golden"} => 6104
+>> eval_latency_seconds_bucket: OK (series=12)
+   {"__name__":"eval_latency_seconds_bucket","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","le":"0.005","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 153
+   {"__name__":"eval_latency_seconds_bucket","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","le":"0.01","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 238
+   {"__name__":"eval_latency_seconds_bucket","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","le":"0.025","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 263
+>> eval_latency_seconds_sum: OK (series=1)
+   {"__name__":"eval_latency_seconds_sum","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 2.643999999999993
+>> eval_latency_seconds_count: OK (series=1)
+   {"__name__":"eval_latency_seconds_count","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 280
+>> eval_judge_verdicts_total: OK (series=2)
+   {"__name__":"eval_judge_verdicts_total","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden","verdict":"skipped_no_spec"} => 196
+   {"__name__":"eval_judge_verdicts_total","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden","verdict":"pass"} => 84
+>> eval_human_queue_size: OK (series=1)
+   {"__name__":"eval_human_queue_size","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 0
+>> eval_gate_status: OK (series=1)
+   {"__name__":"eval_gate_status","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","suite":"golden"} => 1
+>> eval_runs_total: OK (series=1)
+   {"__name__":"eval_runs_total","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","scenario":"baseline","service":"eval-gate","status":"pass","suite":"golden"} => 14
+
+PASS: o02-eval-metrics verified all 10 eval_* series present in Prometheus
+./tests/obs/o03-grafana-dashboard.sh
+=== o03-grafana-dashboard: 2026-12-10T09:36:05Z ===
+Starting port-forward for svc/kube-prometheus-stack-grafana (127.0.0.1:13001:80)...
+Grafana port-forward ready on attempt 2/45.
+
+--- [1/4] Checking GET /api/health ---
+{
+  "database": "ok",
+  "version": "13.3.2",
+  "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+}
+
+--- [2/4] Checking GET /api/datasources ---
+Found Prometheus datasource uid=prometheus
+
+--- [3/4] Checking GET /api/dashboards/uid/ai-quality ---
+Dashboard uid=ai-quality loaded with 12 panels:
+  [1] Gate Status (stat)
+  [2] Eval Pass Rate (stat)
+  [3] Human Queue Size (stat)
+  [4] Cost per Run (Mock USD) (timeseries)
+  [5] Tokens Rate by Direction (timeseries)
+  [6] Latency p50 / p95 (timeseries)
+  [7] Judge Verdicts (timeseries)
+  [8] Baseline vs Current Pass Rate (timeseries)
+  [9] Run Cost (Last Run) vs Budget (Mock USD) (timeseries)
+  [10] Attempts & Retries Rate (timeseries)
+  [11] Circuit Breaker State (stat)
+  [12] Drill Faults Active (stat)
+
+--- [4/4] Querying every panel target via POST /api/ds/query (up to 60s each) ---
+>> [Gate Status (A)] OK (attempt 1/20, frames=1, points=10): eval_gate_status{suite="golden"}
+>> [Eval Pass Rate (A)] OK (attempt 1/20, frames=1, points=10): eval_pass_rate{suite="golden"}
+>> [Human Queue Size (A)] OK (attempt 1/20, frames=1, points=10): eval_human_queue_size{suite="golden"}
+>> [Cost per Run (Mock USD) (A)] OK (attempt 1/20, frames=1, points=10): sum by (suite, scenario) (eval_cost_usd{suite="golden"}) / clamp_min(sum by (suite, scenario) (eval_runs_total{suite="golden"}), 1)
+>> [Tokens Rate by Direction (A)] OK (attempt 1/20, frames=2, points=9): sum by (direction) (rate(eval_tokens_total{suite="golden"}[5m]))
+>> [Latency p50 / p95 (A)] OK (attempt 1/20, frames=1, points=9): histogram_quantile(0.50, sum by (le) (rate(eval_latency_seconds_bucket{suite="golden"}[5m])))
+>> [Latency p50 / p95 (B)] OK (attempt 1/20, frames=1, points=9): histogram_quantile(0.95, sum by (le) (rate(eval_latency_seconds_bucket{suite="golden"}[5m])))
+>> [Judge Verdicts (A)] OK (attempt 1/20, frames=2, points=10): sum by (verdict) (eval_judge_verdicts_total{suite="golden"})
+>> [Baseline vs Current Pass Rate (A)] OK (attempt 1/20, frames=1, points=10): eval_pass_rate{suite="golden"}
+>> [Baseline vs Current Pass Rate (B)] OK (attempt 1/20, frames=1, points=10): eval_baseline_pass_rate{suite="golden"}
+>> [Run Cost (Last Run) vs Budget (Mock USD) (A)] OK (attempt 1/20, frames=1, points=10): eval_run_cost_usd{suite="golden"}
+>> [Run Cost (Last Run) vs Budget (Mock USD) (B)] OK (attempt 1/20, frames=1, points=10): eval_run_cost_budget_usd{suite="golden"}
+>> [Attempts & Retries Rate (A)] OK (attempt 1/20, frames=1, points=9): sum by (outcome) (rate(eval_attempts_total{suite="golden"}[5m]))
+>> [Attempts & Retries Rate (B)] OK (attempt 1/20, frames=1, points=9): sum by (retry_policy) (rate(eval_retries_total{suite="golden"}[5m]))
+>> [Circuit Breaker State (A)] OK (attempt 1/20, frames=1, points=10): eval_circuit_state{suite="golden"}
+>> [Drill Faults Active (A)] OK (attempt 1/20, frames=1, points=10): sum(eval_drill_fault)
+
+PASS: o03-grafana-dashboard verified Grafana /api/health, datasource=prometheus, dashboard=ai-quality (12 panels), and 16 non-empty /api/ds/query panel queries
+./tests/obs/o04-otel-jaeger.sh
+=== o04-otel-jaeger: 2026-12-10T09:36:07Z ===
+
+--- [1/3] Checking deploy/otel-collector logs for received traces/spans ---
+OTel collector trace log entries found on attempt 1/20.
+2026-12-10T09:33:49.133Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 4, "spans": 107}
+2026-12-10T09:34:03.140Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 4, "spans": 107}
+2026-12-10T09:34:19.145Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 4, "spans": 107}
+2026-12-10T09:34:33.152Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 4, "spans": 107}
+2026-12-10T09:34:49.159Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 3, "spans": 107}
+2026-12-10T09:35:03.165Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 4, "spans": 107}
+2026-12-10T09:35:19.172Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 4, "spans": 107}
+2026-12-10T09:35:33.176Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 3, "spans": 107}
+2026-12-10T09:35:49.182Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 3, "spans": 107}
+2026-12-10T09:36:03.188Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 3, "spans": 107}
+
+--- [2/3] Starting port-forward for svc/jaeger (127.0.0.1:16686:16686) ---
+Jaeger port-forward ready on attempt 2/30.
+Polling GET /api/services for n8n-ai-eval-gate (up to 60s)...
+Service n8n-ai-eval-gate registered in Jaeger on attempt 1/20.
+{
+  "data": [
+    "n8n-ai-eval-gate",
+    "n8n-mock-workflow"
+  ],
+  "total": 2,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}
+
+--- [3/3] Querying GET /api/traces?service=n8n-ai-eval-gate&limit=5 ---
+Found 5 trace(s) for n8n-ai-eval-gate:
+  traceID=545a13152c9c9192860407ed245fbcd4 spans=107 rootOp=eval.case
+  traceID=7d0a7491e12b0098f1d305e4eef07878 spans=107 rootOp=n8n.subworkflow.classify
+  traceID=b101f83f5f8100031278712945af6f2d spans=107 rootOp=gen_ai.chat
+  traceID=5f45689b758f0b5b8af6ac950eae1c06 spans=107 rootOp=eval.case
+  traceID=163ba64c0194c5f47599100d802448b8 spans=107 rootOp=n8n.webhook
+
+PASS: o04-otel-jaeger verified OTel collector trace ingestion and >=1 Jaeger trace for n8n-ai-eval-gate
+exit=0

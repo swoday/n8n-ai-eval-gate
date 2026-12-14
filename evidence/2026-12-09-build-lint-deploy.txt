@@ -1,0 +1,15 @@
+=== [1/5] yamllint ===
+yamllint -c .yamllint deploy .github/workflows
+=== [2/5] kubeconform (deploy/k8s/) ===
+Summary: 10 resources found in 10 files - Valid: 8, Invalid: 0, Errors: 0, Skipped: 2
+Parsed summary: valid=8 invalid=0 errors=0 skipped=2
+=== [3/5] Grafana dashboard JSON check ===
+jq empty deploy/grafana/ai-quality.json && echo "PASS: deploy/grafana/ai-quality.json is valid JSON"
+PASS: deploy/grafana/ai-quality.json is valid JSON
+=== [4/5] shellcheck ===
+shellcheck scripts/*.sh tests/obs/*.sh
+=== [5/5] helm template check (kube-prometheus-stack + values-ai-quality.yaml) ===
+Pulled: ghcr.io/prometheus-community/charts/kube-prometheus-stack:94.2.2
+Digest: sha256:7aa8ea5df43747e21f92b565d0a57ec35e70b0b971212d7e3d08a274dd9b5864
+PASS: helm template includes both n8n-grafana-dashboard and ai-quality-grafana-dashboard
+EXIT_CODE=0

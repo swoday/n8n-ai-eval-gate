@@ -1,0 +1,7 @@
+Blindness audit (the maintainer, 8 Dec 2026): builder-agent conversation <internal-id> transcript_full.jsonl + subagent transcripts
+HIT transcript_full.jsonl GENERIC ), never retried more than\n77:   the configured cap.\n78: \n79: ## Acceptance key (sealed)\n80: - `answer-key/sealed/` holds >= 20 synthetic cases for the gate tool itself (cases.jsonl, outputs.jsonl,\n81:   expected
+HIT transcript_full.jsonl GENERIC y/sealed/` holds >= 20 synthetic cases for the gate tool itself (cases.jsonl, outputs.jsonl,\n81:   expected.json with the expected per-case verdict and exit code) and `run-key.sh`. Authored by the maintainer on 8 Dec\n82:
+HIT transcript_full.jsonl PLANNER_RESPONSE d LLM judge with AB/BA swap and padded-length checks.\n- **Sealed acceptance key:** Graded against `answer-key/sealed/` on Fri 11 Dec; untouched during Day 2 build.\n\n### Contract interpretations\nWhere `PLAN.md` lef
+files=1 steps=80 non-instruction hits=3
+./<internal-id> steps=80 suspicious=1
+Verdict: the 3 hits above are the PLAN.md text the agent read and its own DESIGN.md sentence; no tool call opened, listed or searched answer-key/sealed, the hold dir or git history. (Files were also physically absent from the project during the run.)

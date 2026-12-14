@@ -1,0 +1,19 @@
+The maintainer in-cluster gate-fail check 09:25:34 GMT: EVAL_SCENARIO=prompt-regression
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+serve gate FAIL (scenario=prompt-regression): pass_rate_min baseline=1 current=0.8 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.8 threshold=drop <= 0.02; flipped=g11,g12,g13,g14
+serve gate FAIL (scenario=prompt-regression): pass_rate_min baseline=1 current=0.8 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.8 threshold=drop <= 0.02; flipped=g11,g12,g13,g14
+serve gate FAIL (scenario=prompt-regression): pass_rate_min baseline=1 current=0.8 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.8 threshold=drop <= 0.02; flipped=g11,g12,g13,g14
+eval_pass_rate{scenario="prompt-regression",suite="golden"} 0.8
+eval_gate_status{scenario="prompt-regression",suite="golden"} 0
+eval_runs_total{scenario="prompt-regression",status="fail",suite="golden"} 4
+{"scenario":"prompt-regression","value":"0"}
+revert:
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out

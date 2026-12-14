@@ -1,0 +1,22 @@
+=== D1 (Silent prompt regression) | mode=k3d phase=both | 2026-12-10T09:36:12Z ===
+--- [D1/k3d/reproduce] Injecting EVAL_SCENARIO=prompt-regression ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+eval_gate_status: [{"metric":{"__name__":"eval_gate_status","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-b88899db-dxhbv","scenario":"prompt-regression","service":"eval-gate","suite":"golden"},"value":[1796895406.532,"0"]}]
+eval_pass_rate: [{"metric":{"__name__":"eval_pass_rate","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-b88899db-dxhbv","scenario":"prompt-regression","service":"eval-gate","suite":"golden"},"value":[1796895406.549,"0.8"]}]
+eval_drill_fault: [{"metric":{"__name__":"eval_drill_fault","container":"eval-gate","endpoint":"metrics","fault":"prompt_regression","instance":"10.42.0.9:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-4rpvh","service":"eval-gate"},"value":[1796895406.564,"0"]},{"metric":{"__name__":"eval_drill_fault","container":"eval-gate","endpoint":"metrics","fault":"prompt_regression","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-b88899db-dxhbv","service":"eval-gate"},"value":[1796895406.564,"1"]}]
+serve gate FAIL (scenario=prompt-regression): pass_rate_min baseline=1 current=0.8 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.8 threshold=drop <= 0.02; prompt_hash baseline=sha256:2590239af35d current=sha256:e7deaf6875d4 threshold=exact match; flipped=g11,g12,g13,g14; prompt_hash=changed
+serve gate FAIL (scenario=prompt-regression): pass_rate_min baseline=1 current=0.8 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.8 threshold=drop <= 0.02; prompt_hash baseline=sha256:2590239af35d current=sha256:e7deaf6875d4 threshold=exact match; flipped=g11,g12,g13,g14; prompt_hash=changed
+serve gate FAIL (scenario=prompt-regression): pass_rate_min baseline=1 current=0.8 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.8 threshold=drop <= 0.02; prompt_hash baseline=sha256:2590239af35d current=sha256:e7deaf6875d4 threshold=exact match; flipped=g11,g12,g13,g14; prompt_hash=changed
+PASS: D1 k3d reproduce verified prompt-regression metrics and logs.
+--- [D1/k3d/fix] Restoring EVAL_SCENARIO=baseline ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+eval_gate_status: [{"metric":{"__name__":"eval_gate_status","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.13:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-8jc2g","scenario":"baseline","service":"eval-gate","suite":"golden"},"value":[1796895439.640,"1"]}]
+eval_drill_fault: [{"metric":{"__name__":"eval_drill_fault","container":"eval-gate","endpoint":"metrics","fault":"prompt_regression","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-b88899db-dxhbv","service":"eval-gate"},"value":[1796895439.658,"1"]},{"metric":{"__name__":"eval_drill_fault","container":"eval-gate","endpoint":"metrics","fault":"prompt_regression","instance":"10.42.0.13:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-859c49f79-8jc2g","service":"eval-gate"},"value":[1796895439.658,"0"]}]
+PASS: D1 k3d fix verified baseline recovery.

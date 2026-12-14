@@ -1,0 +1,36 @@
+== 2026-12-11 09:01:21 GMT NetworkPolicy enforcement probe (scratch ns np-probe)
+namespace/np-probe created
+networkpolicy.networking.k8s.io/deny-egress created
+pod/probe created
+pod/probe condition met
+DNS_FAIL
+EGRESS_ALLOWED
+pod "probe" deleted from np-probe namespace
+namespace "np-probe" deleted
+networkpolicy.networking.k8s.io "deny-egress" deleted from np-probe namespace
+== 2026-12-11 09:01:32 GMT probe try 2 (policy applied, 15 s sync wait before the pod starts)
+Warning: Detected changes to resource np-probe which is currently being deleted.
+namespace/np-probe unchanged
+Error from server (Forbidden): error when creating "/tmp/np-probe.yaml": networkpolicies.networking.k8s.io "deny-egress" is forbidden: unable to create new content in namespace np-probe because it is being terminated
+Error from server (NotFound): namespaces "np-probe" not found
+Error from server (NotFound): namespaces "np-probe" not found
+error: error from server (NotFound): namespaces "np-probe" not found in namespace "np-probe"
+Error from server (NotFound): pods "probe" not found
+== 2026-12-11 09:01:51 GMT probe try 3 (previous try hit the terminating namespace; policy applied, 15 s sync wait before the pod starts)
+namespace/np-probe created
+networkpolicy.networking.k8s.io/deny-egress created
+pod/probe created
+pod/probe condition met
+DNS_OK
+EGRESS_ALLOWED
+pod "probe" deleted from np-probe namespace
+== 2026-12-11 09:02:32 GMT diagnosis: why the deny-egress NetworkPolicy did not block
+$ docker logs k3d-n8n-qm-server-0 | grep -i 'network policy'
+time="2026-12-11T08:58:03Z" level=warning msg="Skipping network policy controller start, ipset save failed: ipset v7.16: Kernel error received: Invalid argument\n"
+$ iptables -S | grep -c KUBE-ROUTER (inside k3d-n8n-qm-server-0)
+0
+$ lsmod/ipset on host
+--: line 1: ipset: command not found
+6.12.115+
+kernel config not readable
+Conclusion: k3s skipped its embedded network-policy controller because ipset fails on this box kernel, so NetworkPolicy objects are accepted by the API but NOT enforced on this box (probe pod egress to Grafana ALLOWED despite deny-egress). Policies stay in the manifests as defence in depth for a cluster with an enforcing CNI; boundary claims must rely on code + pod security controls here.

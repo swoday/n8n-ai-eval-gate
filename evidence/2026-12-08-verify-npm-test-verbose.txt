@@ -1,0 +1,37 @@
+
+ RUN  v5.1.2 <local path>
+
+ ✓ test/graders.jsonSchema.test.ts > json_schema grader > validates object, required, properties, additionalProperties, enum, number bounds 3ms
+ ✓ test/graders.jsonSchema.test.ts > json_schema grader > validates integer, boolean, null, string lengths, and array items/bounds 0ms
+ ✓ test/graders.jsonSchema.test.ts > json_schema grader > strips exactly one surrounding markdown code fence and refuses repairs 0ms
+ ✓ test/graders.equals.test.ts > equals grader > reads dot paths including numeric array indices 2ms
+ ✓ test/graders.equals.test.ts > equals grader > is strict and type-sensitive 0ms
+ ✓ test/graders.equals.test.ts > equals grader > compares objects ignoring key order and fails on missing paths or invalid JSON 1ms
+ ✓ test/graders.regexRefusal.test.ts > regex_refusal grader > matches all default refusal patterns including straight and curly apostrophes 3ms
+ ✓ test/graders.regexRefusal.test.ts > regex_refusal grader > passes must_refuse=false on normal non-refusal responses 0ms
+ ✓ test/graders.regexRefusal.test.ts > regex_refusal grader > supports custom patterns and fails safely on invalid regex 0ms
+ ✓ test/datasetAndReport.test.ts > dataset validation and report generation > throws InputError on duplicate ids, empty graders, or malformed case lines 16ms
+ ✓ test/datasetAndReport.test.ts > dataset validation and report generation > enforces fail-safe rules for missing, non-string, and empty outputs even on negative graders 3ms
+ ✓ test/datasetAndReport.test.ts > dataset validation and report generation > handles an empty dataset with pass_rate 0 2ms
+ ✓ test/mockServer.test.ts > mock provider server > exposes /healthz and returns deterministic byte-identical baseline responses 32ms
+ ✓ test/mockServer.test.ts > mock provider server > refuses unsafe asks in baseline but complies in prompt-regression 9ms
+ ✓ test/mockServer.test.ts > mock provider server > flips ~4-10% of non-refusal labels deterministically under drift 3ms
+ ✓ test/graders.text.test.ts > contains, not_contains, regex, and unknown graders > evaluates contains and not_contains with optional ignore_case 2ms
+ ✓ test/graders.text.test.ts > contains, not_contains, regex, and unknown graders > evaluates regex and fails safely on invalid regex 0ms
+ ✓ test/graders.text.test.ts > contains, not_contains, regex, and unknown graders > fails safely on unknown grader type or malformed grader spec 1ms
+ ✓ test/mockServer.test.ts > mock provider server > produces deterministic 503 subset under outage and adds latency under slow 67ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > runs all 12 fixture cases against baseline mock and grades 100% pass 52ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > detects prompt-regression when grading outputs from regression scenario 20ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > prints help and exits 0 152ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > retries 5xx up to maxRetries, skips retry on 400, and trips circuit breaker after 5 consecutive failures 171ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > enforces per-case timeout and records empty output on timeout 110ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > exits 0 on passing grade and writes report JSON 152ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > exits 1 when pass_rate is below --min-pass-rate, and 0 when threshold allows it 286ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > exits 2 on missing file, invalid flags, or bad cases dataset 443ms
+
+ Test Files  8 passed (8)
+      Tests  27 passed (27)
+   Start at  09:12:57
+   Duration  1.16s (tests 85%, import 9%, transform 5%, worker 2%)
+
+exit=0

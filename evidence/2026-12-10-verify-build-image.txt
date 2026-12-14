@@ -1,0 +1,110 @@
+docker build -t n8n-ai-eval-gate:dev .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 753B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 117B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 281.65kB 0.0s done
+#4 DONE 0.0s
+
+#5 [builder 1/6] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#5 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 done
+#5 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b
+#5 sha256:ffa7e4953a77541cb9a9fc153ef4a55087b4d2c6af82fe8395b95beff5465f91 1.72kB / 1.72kB done
+#5 sha256:8438e8b5ab615d591194c9d3d821b136841b6708c10827e867c06f2ca2e4d383 6.72kB / 6.72kB done
+#5 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 0.1s done
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 5.00MB / 56.41MB 0.1s
+#5 sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 1.26MB / 1.26MB 0.1s done
+#5 sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 0B / 442B 0.1s
+#5 sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 6.41kB / 6.41kB done
+#5 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.2s done
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 19.92MB / 56.41MB 0.3s
+#5 sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 442B / 442B 0.1s done
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 23.07MB / 56.41MB 0.4s
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 29.36MB / 56.41MB 0.6s
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 35.65MB / 56.41MB 0.8s
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 41.94MB / 56.41MB 1.0s
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 56.41MB / 56.41MB 1.2s
+#5 sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 56.41MB / 56.41MB 1.2s done
+#5 extracting sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 0.1s
+#5 extracting sha256:0de6aaa42d028fc0f1a3d9804fa4cd5dc822f6a3865c16d47e2553619d1f0a90 1.9s done
+#5 extracting sha256:7f77bbae202f8018b8c9ecdc8024c27f1723b1f58be51a116fbff2de6939a364 0.0s done
+#5 extracting sha256:46f952fc30ff6bc3f1db843ac6a6cea82038a07c772e22a5681deda2d8813e16 done
+#5 DONE 3.2s
+
+#6 [builder 2/6] WORKDIR /app
+#6 DONE 0.2s
+
+#7 [builder 3/6] COPY package.json package-lock.json tsconfig.json ./
+#7 DONE 0.0s
+
+#8 [builder 4/6] RUN npm ci
+#8 2.937 
+#8 2.937 added 133 packages, and audited 134 packages in 3s
+#8 2.937 
+#8 2.937 40 packages are looking for funding
+#8 2.937   run `npm fund` for details
+#8 2.938 
+#8 2.938 found 0 vulnerabilities
+#8 2.939 npm notice
+#8 2.939 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#8 2.939 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 2.939 npm notice To update run: npm install -g npm@12.2.3
+#8 2.939 npm notice
+#8 DONE 3.2s
+
+#9 [builder 5/6] COPY src/ ./src/
+#9 DONE 0.0s
+
+#10 [builder 6/6] RUN npm run build
+#10 0.305 
+#10 0.305 > n8n-ai-eval-gate@0.1.0 build
+#10 0.305 > tsc -p .
+#10 0.305 
+#10 DONE 2.4s
+
+#11 [runtime 3/8] COPY --from=builder --chown=node:node /app/dist ./dist
+#11 DONE 0.0s
+
+#12 [runtime 4/8] COPY --chown=node:node package.json ./
+#12 DONE 0.0s
+
+#13 [runtime 5/8] COPY --chown=node:node datasets/ ./datasets/
+#13 DONE 0.0s
+
+#14 [runtime 6/8] COPY --chown=node:node baseline/ ./baseline/
+#14 DONE 0.0s
+
+#15 [runtime 7/8] COPY --chown=node:node judge/ ./judge/
+#15 DONE 0.0s
+
+#16 [runtime 8/8] COPY --chown=node:node prompts/ ./prompts/
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 writing image sha256:ad079cebcdfea6ae87642a34053839385f3259f9b4e8083388328ff73bf6d492 done
+#17 naming to docker.io/library/n8n-ai-eval-gate:dev done
+#17 DONE 0.0s
+k3d image import n8n-ai-eval-gate:dev -c n8n-qm
+[36mINFO[0m[0000] Importing image(s) into cluster 'n8n-qm'     
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Starting node 'k3d-n8n-qm-tools'             
+[36mINFO[0m[0000] Saving 1 image(s) from runtime...            
+[36mINFO[0m[0002] Importing images into nodes...               
+[36mINFO[0m[0002] Importing images from tarball '/k3d/images/k3d-n8n-qm-images-20261210093154.tar' into node 'k3d-n8n-qm-server-0'... 
+[36mINFO[0m[0002] Importing images from tarball '/k3d/images/k3d-n8n-qm-images-20261210093154.tar' into node 'k3d-n8n-qm-agent-0'... 
+[36mINFO[0m[0007] Removing the tarball(s) from image volume... 
+[36mINFO[0m[0008] Removing k3d-tools node...                   
+[36mINFO[0m[0008] Successfully imported image(s)               
+[36mINFO[0m[0008] Successfully imported 1 image(s) into 1 cluster(s) 
+rc=0

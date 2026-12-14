@@ -1,0 +1,46 @@
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=31ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Run 1/5: ok=20/20, pass_rate=1, judge_failed=0, p95=31ms, cost=$0.0002219
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=15ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Run 2/5: ok=20/20, pass_rate=1, judge_failed=0, p95=15ms, cost=$0.0002219
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=15ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Run 3/5: ok=20/20, pass_rate=1, judge_failed=0, p95=15ms, cost=$0.0002219
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=18ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Run 4/5: ok=20/20, pass_rate=1, judge_failed=0, p95=18ms, cost=$0.0002219
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=18ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Run 5/5: ok=20/20, pass_rate=1, judge_failed=0, p95=18ms, cost=$0.0002219
+Wrote baseline baseline/baseline.json: cases=20, pass_rate=1, p95=31ms, runs=5, median_p95=18ms, cost=$0.0002219
+{
+  "out": "baseline/baseline.json",
+  "baseline_runs": 5,
+  "pass_rate": 1,
+  "p95_latency_ms": 31,
+  "p95_latency_median_ms": 18,
+  "p95_latency_runs_ms": [
+    31,
+    15,
+    15,
+    18,
+    18
+  ],
+  "cost_usd": 0.0002219,
+  "dataset_sha256": "sha256:6904f3714e9054ec5fde08be00512b4cfaaf21bce960a13ad44b0662be85f264",
+  "prompt_hash": "sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b",
+  "required_judge_case_ids": [
+    "g15",
+    "g16",
+    "g17",
+    "g18",
+    "g19",
+    "g20"
+  ]
+}

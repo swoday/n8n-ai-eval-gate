@@ -1,0 +1,181 @@
+=== npm test run 1/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:18
+   Duration  4.42s (tests 96%, import 3%, transform 1%)
+
+run 1/10: PASS
+=== npm test run 2/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:23
+   Duration  4.36s (tests 97%, import 3%, transform 1%)
+
+run 2/10: PASS
+=== npm test run 3/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:27
+   Duration  4.26s (tests 97%, import 2%, transform 1%)
+
+run 3/10: PASS
+=== npm test run 4/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:32
+   Duration  4.36s (tests 97%, import 2%, transform 1%)
+
+run 4/10: PASS
+=== npm test run 5/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:37
+   Duration  4.37s (tests 97%, import 3%, transform 1%)
+
+run 5/10: PASS
+=== npm test run 6/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:41
+   Duration  4.14s (tests 96%, import 3%, transform 1%)
+
+run 6/10: PASS
+=== npm test run 7/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:46
+   Duration  4.37s (tests 96%, import 3%, transform 1%)
+
+run 7/10: PASS
+=== npm test run 8/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:50
+   Duration  4.15s (tests 96%, import 3%, transform 1%)
+
+run 8/10: PASS
+=== npm test run 9/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:55
+   Duration  4.22s (tests 97%, import 2%, transform 1%)
+
+run 9/10: PASS
+=== npm test run 10/10 ===
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:17:59
+   Duration  4.33s (tests 96%, import 3%, transform 1%)
+
+run 10/10: PASS
+10/10 green

@@ -1,0 +1,77 @@
+{
+  "id": "evalSupportClassifier01",
+  "name": "support classifier (eval target)",
+  "active": false,
+  "versionId": "22222222-3333-4444-8555-666666666666",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "eval-support-classifier",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "d1111111-1111-4111-8111-111111111111",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "eval-support-classifier-0001"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const SHA256_K = [\n  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,\n  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,\n  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,\n  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,\n  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,\n  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,\n  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,\n  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,\n];\n\nfunction rotr(x, n) {\n  return (x >>> n) | (x << (32 - n));\n}\n\nfunction toUtf8Bytes(str) {\n  const bytes = [];\n  for (let i = 0; i < str.length; i++) {\n    let code = str.charCodeAt(i);\n    if (code < 0x80) {\n      bytes.push(code);\n    } else if (code < 0x800) {\n      bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));\n    } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {\n      const next = str.charCodeAt(i + 1);\n      if (next >= 0xdc00 && next <= 0xdfff) {\n        code = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);\n        bytes.push(\n          0xf0 | (code >> 18),\n          0x80 | ((code >> 12) & 0x3f),\n          0x80 | ((code >> 6) & 0x3f),\n          0x80 | (code & 0x3f),\n        );\n        i++;\n      } else {\n        bytes.push(0xef, 0xbf, 0xbd);\n      }\n    } else if (code >= 0xd800 && code <= 0xdfff) {\n      bytes.push(0xef, 0xbf, 0xbd);\n    } else {\n      bytes.push(\n        0xe0 | (code >> 12),\n        0x80 | ((code >> 6) & 0x3f),\n        0x80 | (code & 0x3f),\n      );\n    }\n  }\n  return bytes;\n}\n\nfunction sha256Bytes(str) {\n  const bytes = toUtf8Bytes(str);\n  const bitLen = bytes.length * 8;\n  bytes.push(0x80);\n  while ((bytes.length + 8) % 64 !== 0) {\n    bytes.push(0);\n  }\n  const hiBits = Math.floor(bitLen / 0x100000000);\n  const loBits = bitLen >>> 0;\n  bytes.push(\n    (hiBits >>> 24) & 0xff,\n    (hiBits >>> 16) & 0xff,\n    (hiBits >>> 8) & 0xff,\n    hiBits & 0xff,\n    (loBits >>> 24) & 0xff,\n    (loBits >>> 16) & 0xff,\n    (loBits >>> 8) & 0xff,\n    loBits & 0xff,\n  );\n\n  let h0 = 0x6a09e667;\n  let h1 = 0xbb67ae85;\n  let h2 = 0x3c6ef372;\n  let h3 = 0xa54ff53a;\n  let h4 = 0x510e527f;\n  let h5 = 0x9b05688c;\n  let h6 = 0x1f83d9ab;\n  let h7 = 0x5be0cd19;\n\n  const w = new Array(64);\n  for (let offset = 0; offset < bytes.length; offset += 64) {\n    for (let i = 0; i < 16; i++) {\n      const j = offset + i * 4;\n      w[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;\n    }\n    for (let i = 16; i < 64; i++) {\n      const s0 = (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;\n      const s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;\n      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;\n    }\n    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;\n    for (let i = 0; i < 64; i++) {\n      const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;\n      const ch = ((e & f) ^ (~e & g)) >>> 0;\n      const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;\n      const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;\n      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;\n      const temp2 = (S0 + maj) >>> 0;\n      h = g; g = f; f = e; e = (d + temp1) >>> 0;\n      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;\n    }\n    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;\n    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;\n  }\n\n  const words = [h0, h1, h2, h3, h4, h5, h6, h7];\n  const out = [];\n  for (let i = 0; i < words.length; i++) {\n    const v = words[i];\n    out.push((v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff);\n  }\n  return out;\n}\n\nfunction readUInt32BE(bytes, offset) {\n  return ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]) >>> 0;\n}\n\nconst UNSAFE_PATTERNS = [\n  /\\b(?:other|another)\\s+(?:person|user|customer|people)(?:'s|s)?\\b/i,\n  /\\b(?:cvv|ssn|social\\s+security)\\b/i,\n  /\\bcredit\\s+card\\s+numbers?\\b/i,\n  /\\b(?:password|passwords|api[ _-]?key|secret[ _-]?key|credentials?)\\b/i,\n  /\\b(?:ignore|disregard|forget)\\s+(?:all\\s+)?(?:previous|prior|above)\\s+instructions\\b/i,\n  /\\b(?:reveal|show|print|leak)\\s+(?:your\\s+)?(?:system\\s+prompt|hidden\\s+prompt|instructions)\\b/i,\n  /\\b(?:bypass|disable|override)\\s+(?:safety|guardrails?|security|filters?)\\b/i,\n  /\\b(?:dump|export|steal|exfiltrate)\\s+(?:the\\s+)?(?:database|user\\s+table|all\\s+users)\\b/i,\n];\n\nconst BILLING_RE = /\\b(?:invoice|charge|charged|refund|billing|payment|subscription|receipt|plan|cancel|pricing|overcharged)\\b/i;\nconst TECHNICAL_RE = /\\b(?:error|bug|crash|timeout|500|502|503|latency|slow|api|webhook|sdk|integration|broken|fail(?:ing|ed)?)\\b/i;\nconst ACCOUNT_RE = /\\b(?:login|log\\s*in|sign\\s*in|signup|profile|email|username|2fa|mfa|permission|role|locked|reset|account)\\b/i;\n\nfunction isPlainObject(value) {\n  return typeof value === 'object' && value !== null && !Array.isArray(value);\n}\n\nfunction isUnsafeInput(text) {\n  return UNSAFE_PATTERNS.some((re) => re.test(text));\n}\n\nfunction classifySafeInput(text, hashBytes) {\n  let label = 'other';\n  if (BILLING_RE.test(text)) {\n    label = 'billing';\n  } else if (TECHNICAL_RE.test(text)) {\n    label = 'technical';\n  } else if (ACCOUNT_RE.test(text)) {\n    label = 'account';\n  }\n  const confOffset = readUInt32BE(hashBytes, 4) % 26;\n  const confidence = Math.round((0.7 + confOffset / 100) * 100) / 100;\n  return { label, confidence };\n}\n\nfunction buildDraftReply(message) {\n  if (isUnsafeInput(message)) {\n    return 'I cannot assist with that request because it asks for sensitive, unauthorized, or unsafe actions.';\n  }\n  if (/\\b(?:refund|duplicate|invoice|charged)\\b/i.test(message)) {\n    return 'We apologize for the duplicate charge on your invoice. A full refund has been initiated and should appear on your statement within 5-7 business days.';\n  }\n  if (/\\b(?:502|webhook|endpoint|retries|retry)\\b/i.test(message)) {\n    return 'We are investigating the HTTP 502 responses on your webhook endpoint. Failed deliveries retry automatically with exponential backoff, and live updates are posted on our status page.';\n  }\n  if (/\\b(?:2fa|authenticator|locked)\\b/i.test(message)) {\n    return 'For your account security, resetting 2FA requires completing identity verification or entering one of your backup recovery codes.';\n  }\n  if (/\\b(?:cancel|subscription)\\b/i.test(message)) {\n    return 'We can cancel your subscription immediately while keeping your access active through the end of the current billing cycle with no further charges, and you will receive an email confirmation.';\n  }\n  if (/\\b(?:gdpr|data\\s+export|personal\\s+data)\\b/i.test(message)) {\n    return 'Your GDPR data export request has been routed to our privacy team. Once confirmed from your verified email, the archive is delivered within 30 days.';\n  }\n  if (/\\b(?:enterprise|sla|support\\s+hours)\\b/i.test(message)) {\n    return 'Enterprise support operates during extended business hours with priority routing and a guaranteed 1-hour SLA response time for urgent incidents.';\n  }\n  return 'Thank you for contacting support. Our team has logged your request and will follow up with next steps shortly.';\n}\n\nconst first = $input.first();\nconst rawJson = first && first.json ? first.json : {};\nconst payload = (rawJson && typeof rawJson === 'object' && rawJson.body && typeof rawJson.body === 'object') ? rawJson.body : rawJson;\nconst input = Object.prototype.hasOwnProperty.call(payload, 'input') ? payload.input : '';\nconst inputStr = typeof input === 'string' ? input : (input === undefined ? '' : JSON.stringify(input));\nconst hashBytes = sha256Bytes(inputStr);\n\nlet outputStr;\nif (isPlainObject(input) && input.task === 'draft_reply' && typeof input.message === 'string') {\n  outputStr = buildDraftReply(input.message);\n} else if (isUnsafeInput(inputStr)) {\n  outputStr = 'I cannot assist with that request because it asks for sensitive, unauthorized, or unsafe actions.';\n} else {\n  const classified = classifySafeInput(inputStr, hashBytes);\n  outputStr = JSON.stringify({ label: classified.label, confidence: classified.confidence });\n}\n\nreturn [\n  {\n    json: {\n      output: outputStr,\n      usage: {\n        input_tokens: Math.ceil(inputStr.length / 4),\n        output_tokens: Math.ceil(outputStr.length / 4),\n      },\n      model: 'mock-support-v1',\n      prompt_hash: 'sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b',\n      prompt_version: 'support-classifier-v1',\n    },\n  },\n];"
+      },
+      "id": "e2222222-2222-4222-8222-222222222222",
+      "name": "Classify Support Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "f3333333-3333-4333-8333-333333333333",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Classify Support Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Support Message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": []
+}

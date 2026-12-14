@@ -1,0 +1,14 @@
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+
+ Test Files  8 passed (8)
+      Tests  27 passed (27)
+   Start at  09:12:49
+   Duration  1.26s (tests 81%, import 11%, transform 6%, worker 2%)
+
+exit=0

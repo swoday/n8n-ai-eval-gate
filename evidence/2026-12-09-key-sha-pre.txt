@@ -1,0 +1,6 @@
+sealed/bad-cases.jsonl: OK
+sealed/cases.jsonl: OK
+sealed/expected.json: OK
+sealed/outputs.jsonl: OK
+sealed/run-key.sh: OK
+rc=0

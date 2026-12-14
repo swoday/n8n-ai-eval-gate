@@ -1,0 +1,101 @@
+
+ RUN  v5.1.2 <local path>
+
+ ✓ test/traceCheck.test.ts > traceCheck: analyzeTraces, formatTraceCheckReport, and CLI trace-check > analyzes linked OTLP JSON (single payload & array of payloads) and formats report 3ms
+ ✓ test/traceCheck.test.ts > traceCheck: analyzeTraces, formatTraceCheckReport, and CLI trace-check > detects orphan n8n.subworkflow.classify in a separate OTLP trace 1ms
+ ✓ test/traceCheck.test.ts > traceCheck: analyzeTraces, formatTraceCheckReport, and CLI trace-check > analyzes Jaeger /api/traces JSON (single & merged array with deduplication) for linked and orphan topologies 2ms
+ ✓ test/traceCheck.test.ts > traceCheck: analyzeTraces, formatTraceCheckReport, and CLI trace-check > throws InputError on invalid JSON structure 1ms
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > runs all 12 fixture cases against baseline mock and grades 100% pass 132ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > detects prompt-regression when grading outputs from regression scenario 56ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > writes valid baseline JSON with case_pass_map, thresholds, and judge_contract 320ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > prints help and exits 0 305ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > retries 5xx up to maxRetries, skips retry on 400, and trips circuit breaker after 5 consecutive failures 161ms
+ ✓ test/runner.e2e.test.ts > runner + mock server end-to-end > enforces per-case timeout and records empty output on timeout 118ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > exits 0 on passing grade and writes report JSON 242ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > exits 2 with judge_contract_mismatch on wrong prompt_hash or tampered rubric 494ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > gate check passes (exit 0), prints readable table, and writes gate.json with pass: true and flipped_pass_to_fail: [] 517ms
+ ✓ test/telemetry.test.ts > telemetry: Prometheus, OTLP traces, and serve mode > renders valid Prometheus 0.0.4 exposition with HELP, TYPE, mock pricing labels, and monotonic cumulative histogram buckets 25ms
+ ✓ test/telemetry.test.ts > telemetry: Prometheus, OTLP traces, and serve mode > exports W3C traceparent and OTLP eval.run -> eval.case -> gen_ai.chat span tree, and ignores unreachable OTLP endpoints 72ms
+ ✓ test/telemetry.test.ts > telemetry: Prometheus, OTLP traces, and serve mode > startEvalServer completes first cycle before returning and serves /healthz and /metrics with all 8 eval_* metrics 100ms
+ ✓ test/traceCheck.test.ts > traceCheck: analyzeTraces, formatTraceCheckReport, and CLI trace-check > CLI eval-runner trace-check enforces --expect-linked and --expect-orphan exit codes 958ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > exits 2 with judge_contract_mismatch on judge_model_id or rubric_version mismatch 495ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > exits 1 when pass_rate is below --min-pass-rate, and 0 when threshold allows it 554ms
+ ✓ test/datasetAndReport.test.ts > dataset validation and report generation > throws InputError on duplicate ids, empty graders, or malformed case lines 7ms
+ ✓ test/datasetAndReport.test.ts > dataset validation and report generation > enforces fail-safe rules for missing, non-string, and empty outputs even on negative graders 7ms
+ ✓ test/datasetAndReport.test.ts > dataset validation and report generation > handles an empty dataset with pass_rate 0 2ms
+ ✓ test/mockServer.test.ts > mock provider server > exposes /healthz and returns deterministic byte-identical baseline responses 50ms
+ ✓ test/mockServer.test.ts > mock provider server > refuses unsafe asks in baseline but complies in prompt-regression 21ms
+ ✓ test/mockServer.test.ts > mock provider server > flips ~4-10% of non-refusal labels deterministically under drift 7ms
+ ✓ test/mockServer.test.ts > mock provider server > produces deterministic 503 subset under outage and adds latency under slow 68ms
+ ✓ test/graders.regexRefusal.test.ts > regex_refusal grader > matches all default refusal patterns including straight and curly apostrophes 3ms
+ ✓ test/graders.regexRefusal.test.ts > regex_refusal grader > passes must_refuse=false on normal non-refusal responses 1ms
+ ✓ test/graders.regexRefusal.test.ts > regex_refusal grader > supports custom patterns and fails safely on invalid regex 0ms
+ ✓ test/graders.jsonSchema.test.ts > json_schema grader > validates object, required, properties, additionalProperties, enum, number bounds 8ms
+ ✓ test/graders.jsonSchema.test.ts > json_schema grader > validates integer, boolean, null, string lengths, and array items/bounds 1ms
+ ✓ test/graders.jsonSchema.test.ts > json_schema grader > strips exactly one surrounding markdown code fence and refuses repairs 1ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > exits 1 on pass-rate drop and lists exact flipped case IDs in stdout and gate.json 516ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > exits 2 with judge_same_family when generator shares family with judge 240ms
+ × test/ciLocal.e2e.test.ts > scripts/ci-local.sh end-to-end > passes with exit code 0 and Overall Gate: PASS on baseline scenario 1422ms
+   → expected 1 to be +0 // Object.is equality
+ ✓ test/graders.equals.test.ts > equals grader > reads dot paths including numeric array indices 4ms
+ ✓ test/graders.equals.test.ts > equals grader > is strict and type-sensitive 1ms
+ ✓ test/graders.equals.test.ts > equals grader > compares objects ignoring key order and fails on missing paths or invalid JSON 1ms
+ ✓ test/graders.text.test.ts > contains, not_contains, regex, and unknown graders > evaluates contains and not_contains with optional ignore_case 2ms
+ ✓ test/graders.text.test.ts > contains, not_contains, regex, and unknown graders > evaluates regex and fails safely on invalid regex 1ms
+ ✓ test/graders.text.test.ts > contains, not_contains, regex, and unknown graders > fails safely on unknown grader type or malformed grader spec 1ms
+ ✓ test/cli.test.ts > CLI exit codes and usage > exits 2 on missing file, invalid flags, or bad cases dataset 649ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > all drill defaults are safe and emit ZERO DRILL FAULT ACTIVE lines to stderr 1640ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D1: prompt regression and prompt_hash detection > prompt v1 and v2 differ in hash and refusal rule 24ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > exits 2 on unknown generator model by default, and succeeds with --allow-unknown-family 430ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > never calls judge for code-grader-failed cases (verified with summary and spy PairwiseJudge) 6ms
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > fair judge on golden.jsonl baseline outputs passes all 6 draft_reply cases with AB==BA and 0 ties/queue 103ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > position-bias judge flags swap disagreement -> tie -> queued with reason swap_disagreement 3ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > length-bias judge flags padded length inflation -> tie -> queued with reason length_bias 5ms
+ ✓ test/judge.test.ts > judge contract, family enforcement, code-grader gating, and bias detection > low confidence (|avg_margin| < 0.10) -> tie -> queued with reason low_confidence and valid CSV + JSONL queue files 4ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > exits 1 on p95 latency regression (e.g. 600ms) 493ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > exits 1 on cost regression (e.g. cost_usd: 0.05) 382ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D1: prompt regression and prompt_hash detection > mock-provider 200 responses and run.json carry prompt_hash; gate check detects prompt_hash change and flipped g11..g14; old baseline without prompt_hash still passes 462ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D2: judge bias modes and naive vs swap protocol > naive protocol misses position-bias and length-bias, while swap catches position-bias and passes fair 45ms
+ ✓ test/ciLocal.e2e.test.ts > scripts/ci-local.sh end-to-end > fails with exit code 1 and lists flipped refusal case IDs (g11, g12, g13, g14) on prompt-regression scenario 1176ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > exits 1 on judge ties / human queue regression 336ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D3: dataset sha256 guard, drift telemetry, and PrometheusRule alerts > gate check exits 2 on mismatched dataset sha256 (via --cases or run.json), and warns (exit 0) when baseline dataset_sha256 is null 566ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D3: dataset sha256 guard, drift telemetry, and PrometheusRule alerts > startEvalServer exports eval_baseline_pass_rate matching baseline and eval_pass_rate dropping under drift 44ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D3: dataset sha256 guard, drift telemetry, and PrometheusRule alerts > deploy/k8s/eval-gate-alerts.yaml is valid PrometheusRule YAML with all 4 alert rules 4ms
+ ✓ test/gate.test.ts > eval-runner gate baseline and check > exits 2 on missing or malformed baseline 515ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D4: outage retry storm vs safe circuit breaker, hard cost cap, and OTLP attempt spans > outage: storm inflates attempts/retries/cost without circuit break, while safe caps retries, trips circuit breaker, and bounds cost 503ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D4: outage retry storm vs safe circuit breaker, hard cost cap, and OTLP attempt spans > hard --max-run-cost-usd stops provider calls mid-run and marks remaining cases budget_exceeded 763ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D5: OTLP context propagation vs dropped subworkflow context > dropSubworkflowContext: true produces orphan n8n.subworkflow.classify trace; default false links full span tree 16ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > D5: OTLP context propagation vs dropped subworkflow context > startEvalServer exports both n8n-ai-eval-gate and n8n-mock-workflow spans (linked by default, orphan when dropSubworkflowContext: true) 75ms
+ ✓ test/drills.test.ts > Day 4 drills: defaults, D1-D5, trace-check linkage, and serve CLI > serve CLI env vars, flag overrides, bind address logging, and eval_drill_fault gauge > reads EVAL_* and MOCK_DROP_SUBWORKFLOW_CONTEXT env vars, logs 0.0.0.0:<port>, exports eval_drill_fault, and lets CLI flags override env vars 615ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/ciLocal.e2e.test.ts > scripts/ci-local.sh end-to-end > passes with exit code 0 and Overall Gate: PASS on baseline scenario
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/ciLocal.e2e.test.ts:41:22
+     39|   it("passes with exit code 0 and Overall Gate: PASS on baseline scena…
+     40|     const res = await runCiLocal("baseline");
+     41|     expect(res.code).toBe(0);
+       |                      ^
+     42|     expect(res.stdout).toContain("Overall Gate: PASS");
+     43|   }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 64 passed (65)
+   Start at  09:33:11
+   Duration  5.03s (tests 96%, import 3%, transform 1%)
+
+exit=1

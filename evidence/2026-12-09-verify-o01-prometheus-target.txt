@@ -1,0 +1,36 @@
+=== o01-prometheus-target: 2026-12-09T09:25:11Z ===
+Starting port-forward for svc/kp-stack-prometheus (127.0.0.1:19091:9090)...
+Prometheus port-forward ready on attempt 2/30.
+
+--- Polling Prometheus /api/v1/targets for eval-gate (namespace=eval-gate, up to 120s) ---
+Target eval-gate ready on poll attempt 1/40.
+Found 1 active target(s) in namespace=eval-gate:
+{"health":"up","scrapeUrl":"http://10.42.0.12:9464/metrics","lastScrape":"2026-12-09T09:25:00.437097355Z","lastError":"","labels":{"container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","service":"eval-gate"}}
+
+--- Querying up{namespace="eval-gate"} ---
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "up",
+          "container": "eval-gate",
+          "endpoint": "metrics",
+          "instance": "10.42.0.12:9464",
+          "job": "eval-gate",
+          "namespace": "eval-gate",
+          "pod": "eval-gate-659f9c649d-959tm",
+          "service": "eval-gate"
+        },
+        "value": [
+          1796808312.338,
+          "1"
+        ]
+      }
+    ]
+  }
+}
+
+PASS: o01-prometheus-target verified eval-gate Prometheus target health==up and up{namespace="eval-gate"}==1

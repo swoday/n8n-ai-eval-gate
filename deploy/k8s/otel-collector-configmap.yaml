@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: otel-collector-config
+  namespace: eval-gate
+  labels:
+    app.kubernetes.io/name: otel-collector
+    app.kubernetes.io/part-of: n8n-ai-eval-gate
+data:
+  config.yaml: |
+    receivers:
+      otlp:
+        protocols:
+          http:
+            endpoint: 0.0.0.0:4318
+    processors:
+      batch:
+        timeout: 2s
+    exporters:
+      debug:
+        verbosity: basic
+      otlp/jaeger:
+        endpoint: jaeger.eval-gate.svc.cluster.local:4317
+        tls:
+          insecure: true
+    service:
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [debug, otlp/jaeger]

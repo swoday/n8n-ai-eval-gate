@@ -1,0 +1,41 @@
+
+> n8n-ai-eval-gate@0.1.0 typecheck
+> tsc --noEmit
+
+
+> n8n-ai-eval-gate@0.1.0 lint
+> eslint .
+
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+
+ Test Files  12 passed (12)
+      Tests  48 passed (48)
+   Start at  09:15:13
+   Duration  2.14s (tests 94%, import 4%, transform 1%, worker 1%)
+
+
+> n8n-ai-eval-gate@0.1.0 build
+> tsc -p .
+
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=13ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 13       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: PASS
+EXIT_CODE=0

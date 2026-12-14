@@ -1,0 +1,35 @@
+=== D5 (Trace gap (sub-workflow span missing context)) | mode=local phase=both | 2026-12-10T09:16:40Z ===
+--- [D5/local/reproduce] Running mock-provider with MOCK_DROP_SUBWORKFLOW_CONTEXT=1 ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=33ms
+DRILL FAULT ACTIVE: drop_subworkflow_context (MOCK_DROP_SUBWORKFLOW_CONTEXT active; omitting traceparent on subworkflow hop)
+mock-provider listening on http://127.0.0.1:36667 (scenario=baseline, drop_subworkflow_context=true)
+Trace Check (otlp): traces=21, total_spans=81, orphan_traces=20
+Sub-workflow spans (n8n.subworkflow.classify): total=20, linked=0, orphan=20, all_linked=false
+  trace=5ce5eb3577d365d22f85629cb0109328 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=59e16e0d6aa8f903b0eea88d3819d3f3 spans=61 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=0/0 orphan=false
+  trace=a65c490dfab696551e673d0da764c69f spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=edbb520eb36f695888356b55588f838c spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=f8f9ea3d18c5011862bd850bc87820e1 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=a54cfaad40bd524ab8165b6e35831d18 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=75dadc80625a2f2ad9175848ec9e3e85 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=eb8e9af8daae4b5b67c3c9c552e13fb6 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=aaee569402c655c48b7be2fd92a68b73 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=704f32e611fe1ea88b244738134763a2 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=248774dcd84c39be8329c5dd2486aa06 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=b0b46d832b3dab1fb82c68dba9537409 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=8c3aef34a85e20e5da444b43e593160c spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=95685a586748877296d90326335a5e41 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=5697c85a7f71386af4201a63c60aa48c spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=955005ec77c07a1b582812edf912d52e spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=5ba80ae5f3c786aaf03abcfca59aeae7 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=c58d727eff112f47fafa0471e46a8d86 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=99f076096eeee02df9d2112721d1b8ac spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=0f01a93568486daa3be7725ddc0a7490 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=9597ce7f8a9f7e56f1b1404d1e9de778 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+PASS: D5 local reproduce detected orphan sub-workflow traces.
+--- [D5/local/fix] Running mock-provider with traceparent propagation restored ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=36ms
+Trace Check (otlp): traces=1, total_spans=81, orphan_traces=0
+Sub-workflow spans (n8n.subworkflow.classify): total=20, linked=20, orphan=0, all_linked=true
+  trace=8b7ac3d207018a72ae99a3bffef94920 spans=81 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=20/20 orphan=false
+PASS: D5 local fix verified all sub-workflow spans are linked.

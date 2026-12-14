@@ -1,0 +1,36 @@
+$ ./tests/obs/o02-eval-metrics.sh (09:25:12 GMT)
+=== o02-eval-metrics: 2026-12-09T09:25:12Z ===
+Starting port-forward for svc/kp-stack-prometheus (127.0.0.1:19092:9090)...
+Prometheus port-forward ready on attempt 2/30.
+
+--- Polling Prometheus /api/v1/query for all 10 eval_* series (up to 120s) ---
+All 10 eval metrics populated on poll attempt 1/40.
+
+--- Metric query results ---
+>> eval_pass_rate: OK (series=1)
+   {"__name__":"eval_pass_rate","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 1
+>> eval_cost_usd: OK (series=1)
+   {"__name__":"eval_cost_usd","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","pricing":"mock","scenario":"baseline","service":"eval-gate","suite":"golden"} => 0.0013314
+>> eval_tokens_total: OK (series=2)
+   {"__name__":"eval_tokens_total","container":"eval-gate","direction":"input","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","pricing":"mock","scenario":"baseline","service":"eval-gate","suite":"golden"} => 2850
+   {"__name__":"eval_tokens_total","container":"eval-gate","direction":"output","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","pricing":"mock","scenario":"baseline","service":"eval-gate","suite":"golden"} => 2616
+>> eval_latency_seconds_bucket: OK (series=12)
+   {"__name__":"eval_latency_seconds_bucket","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","le":"0.005","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 115
+   {"__name__":"eval_latency_seconds_bucket","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","le":"0.01","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 116
+   {"__name__":"eval_latency_seconds_bucket","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","le":"0.025","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 118
+>> eval_latency_seconds_sum: OK (series=1)
+   {"__name__":"eval_latency_seconds_sum","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 0.46700000000000025
+>> eval_latency_seconds_count: OK (series=1)
+   {"__name__":"eval_latency_seconds_count","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 120
+>> eval_judge_verdicts_total: OK (series=2)
+   {"__name__":"eval_judge_verdicts_total","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden","verdict":"skipped_no_spec"} => 84
+   {"__name__":"eval_judge_verdicts_total","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden","verdict":"pass"} => 36
+>> eval_human_queue_size: OK (series=1)
+   {"__name__":"eval_human_queue_size","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 0
+>> eval_gate_status: OK (series=1)
+   {"__name__":"eval_gate_status","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","suite":"golden"} => 1
+>> eval_runs_total: OK (series=1)
+   {"__name__":"eval_runs_total","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-659f9c649d-959tm","scenario":"baseline","service":"eval-gate","status":"pass","suite":"golden"} => 6
+
+PASS: o02-eval-metrics verified all 10 eval_* series present in Prometheus
+exit=0

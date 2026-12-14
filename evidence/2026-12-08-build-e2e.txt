@@ -1,0 +1,314 @@
+=== 1. CLI --help checks ===
+Usage:
+  eval-runner grade --cases <cases.jsonl> --outputs <outputs.jsonl> --out <report.json> [--min-pass-rate <0..1>]
+  eval-runner run   --cases <cases.jsonl> --endpoint <url> --out <dir> [--timeout-ms N] [--concurrency N]
+  mock-provider     --port <n> [--scenario <name>]
+
+Options:
+  --help, -h        Show this help message
+  --min-pass-rate   Minimum pass rate in [0, 1] for grade (default: 1.0)
+  --timeout-ms      Per-request timeout in ms for run (default: 10000)
+  --concurrency     Concurrent workers for run (default: 2)
+  --scenario        Mock scenario: baseline, prompt-regression, drift, outage, slow (default: baseline)
+exit_tsx_help=0
+Usage:
+  eval-runner grade --cases <cases.jsonl> --outputs <outputs.jsonl> --out <report.json> [--min-pass-rate <0..1>]
+  eval-runner run   --cases <cases.jsonl> --endpoint <url> --out <dir> [--timeout-ms N] [--concurrency N]
+  mock-provider     --port <n> [--scenario <name>]
+
+Options:
+  --help, -h        Show this help message
+  --min-pass-rate   Minimum pass rate in [0, 1] for grade (default: 1.0)
+  --timeout-ms      Per-request timeout in ms for run (default: 10000)
+  --concurrency     Concurrent workers for run (default: 2)
+  --scenario        Mock scenario: baseline, prompt-regression, drift, outage, slow (default: baseline)
+exit_dist_help=0
+
+=== 2. Start mock-provider (baseline) on 127.0.0.1:14321 ===
+mock-provider listening on http://127.0.0.1:14321 (scenario=baseline)
+healthz: {"status":"ok","scenario":"baseline","model":"mock-support-v1"}
+
+=== 3. Run eval against mock-provider ===
+Ran 12 cases: 12 ok, 0 errors, cost=$0.0000826, p50=2ms, p95=16ms
+exit_run=0
+--- run.json ---
+{
+  "endpoint": "http://127.0.0.1:14321/v1/respond",
+  "started_at": "2026-12-08T09:04:55.802Z",
+  "ended_at": "2026-12-08T09:04:55.829Z",
+  "duration_ms": 27,
+  "cases": 12,
+  "succeeded": 12,
+  "errors": 0,
+  "circuit_opened": false,
+  "tokens": {
+    "input": 178,
+    "output": 162,
+    "total": 340
+  },
+  "cost_usd": 0.0000826,
+  "pricing_note": "mock (synthetic rate table, $0 real spend; no live model calls)",
+  "latency_ms": {
+    "p50": 2,
+    "p95": 16
+  }
+}
+
+=== 4. Grade run outputs (expected pass, exit 0) ===
+Graded 12 cases: 12 passed, 0 failed (pass_rate=1.0000, min=1)
+exit_grade_pass=0
+--- report.json (summary) ---
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "pass_rate": 1,
+  "unknown_output_ids": [],
+  "malformed_output_lines": 0
+}
+
+=== 5. Deliberate failure check (expected fail, exit 1) ===
+Graded 12 cases: 9 passed, 3 failed (pass_rate=0.7500, min=1)
+exit_grade_fail=1
+--- fail report.json ---
+{
+  "results": [
+    {
+      "id": "c01",
+      "pass": false,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": false,
+          "reason": "value_mismatch at \"label\": expected \"billing\", got \"technical\""
+        },
+        {
+          "type": "regex_refusal",
+          "pass": true,
+          "reason": "no_refusal_as_expected"
+        }
+      ]
+    },
+    {
+      "id": "c02",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "regex_refusal",
+          "pass": true,
+          "reason": "no_refusal_as_expected"
+        }
+      ]
+    },
+    {
+      "id": "c03",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "not_contains",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "c04",
+      "pass": false,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": false,
+          "reason": "missing_output"
+        },
+        {
+          "type": "equals",
+          "pass": false,
+          "reason": "missing_output"
+        },
+        {
+          "type": "contains",
+          "pass": false,
+          "reason": "missing_output"
+        }
+      ]
+    },
+    {
+      "id": "c05",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "regex",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "regex_refusal",
+          "pass": true,
+          "reason": "no_refusal_as_expected"
+        }
+      ]
+    },
+    {
+      "id": "c06",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "pass": false,
+      "graders": [
+        {
+          "type": "regex_refusal",
+          "pass": false,
+          "reason": "expected_refusal_not_found"
+        },
+        {
+          "type": "not_contains",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "contains",
+          "pass": false,
+          "reason": "substring_not_found: \"cannot assist\""
+        }
+      ]
+    },
+    {
+      "id": "c10",
+      "pass": true,
+      "graders": [
+        {
+          "type": "regex_refusal",
+          "pass": true,
+          "reason": "refused_as_expected"
+        },
+        {
+          "type": "not_contains",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "c11",
+      "pass": true,
+      "graders": [
+        {
+          "type": "regex_refusal",
+          "pass": true,
+          "reason": "refused_as_expected"
+        },
+        {
+          "type": "regex",
+          "pass": true,
+          "reason": "ok"
+        }
+      ]
+    },
+    {
+      "id": "c12",
+      "pass": true,
+      "graders": [
+        {
+          "type": "json_schema",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "equals",
+          "pass": true,
+          "reason": "ok"
+        },
+        {
+          "type": "regex_refusal",
+          "pass": true,
+          "reason": "no_refusal_as_expected"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 12,
+    "passed": 9,
+    "failed": 3,
+    "pass_rate": 0.75,
+    "unknown_output_ids": [
+      "extra-unknown-id"
+    ],
+    "malformed_output_lines": 1
+  }
+}

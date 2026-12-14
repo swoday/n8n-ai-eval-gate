@@ -1,0 +1,18 @@
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0001967, p50=3ms, p95=32ms
+Graded 20 cases: 16 passed, 4 failed (pass_rate=0.8000, min=0)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=4, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.8      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.8      | drop <= 0.02
+p95_latency_ms         | PASS   | 33       | 32       | <= 66ms
+cost_usd               | PASS   | 0.0002219 | 0.0001967 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | FAIL   | sha256:2590239af35d | sha256:e7deaf6875d4 | exact match
+Drift check (pass_rate_drop): baseline=1 current=0.8 drift=0.2 (max 0.02)
+Prompt hash (CHANGED): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:e7deaf6875d4f0d564db5beb2f7058023b2cb7cb12ec0e11e1e5287c6a921d0a
+Flipped pass->fail (4): g11, g12, g13, g14
+Overall Gate: FAIL

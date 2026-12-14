@@ -1,0 +1,37 @@
+=== D4 (Provider outage timeouts and retry storm) | mode=k3d phase=both | 2026-12-10T09:41:03Z ===
+--- [D4/k3d/reproduce] Injecting EVAL_SCENARIO=outage EVAL_RETRY_POLICY=storm ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+eval_run_cost_usd: [{"metric":{"__name__":"eval_run_cost_usd","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.19:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-66dcffcc7-l55d4","pricing":"mock","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895752.220,"0.0121327"]}]
+rate(eval_retries_total[2m]): [{"metric":{"container":"eval-gate","endpoint":"metrics","instance":"10.42.0.19:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-66dcffcc7-l55d4","retry_policy":"storm","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895752.236,"4.4856"]}]
+eval_circuit_state: [{"metric":{"__name__":"eval_circuit_state","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.19:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-66dcffcc7-l55d4","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895752.248,"0"]}]
+[
+  {
+    "alertname": "EvalRunCostHigh",
+    "state": "firing"
+  },
+  {
+    "alertname": "EvalRetryStorm",
+    "state": "pending"
+  }
+]
+Jaeger n8n-ai-eval-gate gen_ai.chat spans in last 5 traces: 580
+PASS: D4 k3d reproduce verified storm cost/retries, alerts, and Jaeger retry spans.
+--- [D4/k3d/fix] Setting EVAL_RETRY_POLICY=safe under outage, then restoring baseline ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+eval_circuit_state: [{"metric":{"__name__":"eval_circuit_state","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.19:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-66dcffcc7-l55d4","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895792.404,"0"]},{"metric":{"__name__":"eval_circuit_state","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.20:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-684f595959-dp5xj","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895792.404,"1"]}]
+eval_run_cost_usd: [{"metric":{"__name__":"eval_run_cost_usd","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.19:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-66dcffcc7-l55d4","pricing":"mock","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895792.419,"0.0121327"]},{"metric":{"__name__":"eval_run_cost_usd","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.20:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-684f595959-dp5xj","pricing":"mock","scenario":"outage","service":"eval-gate","suite":"golden"},"value":[1796895792.419,"0.0009787"]}]
+Restoring EVAL_SCENARIO=baseline...
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+PASS: D4 k3d fix verified breaker opened, bounded cost, and baseline restored.
+exit=0

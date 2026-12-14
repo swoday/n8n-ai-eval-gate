@@ -1,0 +1,25 @@
+# Helm values overlay for kube-prometheus-stack (applied after Week-1 base values)
+grafana:
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: "n8n"
+          orgId: 1
+          folder: "n8n"
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/n8n
+        - name: "ai-quality"
+          orgId: 1
+          folder: "AI Quality"
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/ai-quality
+  dashboardsConfigMaps:
+    n8n: "n8n-grafana-dashboard"
+    ai-quality: "ai-quality-grafana-dashboard"

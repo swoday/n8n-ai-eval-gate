@@ -1,0 +1,2 @@
+== 2026-12-11 10:11:54 GMT shellcheck scripts/*.sh scripts/drills/*.sh
+== exit 0

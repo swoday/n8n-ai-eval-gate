@@ -1,0 +1,62 @@
+=== the maintainer D4 extra: per-pod latency/cost/attempts from Prometheus 2026-12-10 09:44:54 GMT (storm pod eval-gate-66dcffcc7-l55d4, safe pod eval-gate-684f595959-dp5xj)
+--- histogram_quantile(0.95, sum by (pod, le) (increase(eval_latency_seconds_bucket{namespace="eval-gate"}[30m])))
+{"m":{"pod":"eval-gate-b88899db-dxhbv","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.07500000000000001"}
+{"m":{"pod":"eval-gate-859c49f79-8jc2g","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.05"}
+{"m":{"pod":"eval-gate-84fc9689f-j5nhj","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.040000000000000015"}
+{"m":{"pod":"eval-gate-84fc9689f-hfd5v","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.018333333333333333"}
+{"m":{"pod":"eval-gate-66dcffcc7-l55d4","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.9444444444444444"}
+{"m":{"pod":"eval-gate-684f595959-dp5xj","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"1.1499999999999986"}
+{"m":{"pod":"eval-gate-5995d7966c-54bhl","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.07500000000000001"}
+{"m":{"pod":"eval-gate-859c49f79-4rpvh","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.017826086956521735"}
+{"m":{"pod":"eval-gate-5f64767bcd-zqsnr","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.04166666666666667"}
+{"m":{"pod":"eval-gate-5878b847cb-2fllt","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.037500000000000006"}
+{"m":{"pod":"eval-gate-595888c597-6rk25","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.07499999999999998"}
+{"m":{"pod":"eval-gate-7bc5cfc599-d8f7z","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.037500000000000006"}
+{"m":{"pod":"eval-gate-7bc5cfc599-5j2n2","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"0.0666666666666666"}
+--- max_over_time(eval_run_cost_usd{namespace="eval-gate"}[30m])
+{"m":{"pod":"eval-gate-859c49f79-4rpvh","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-b88899db-dxhbv","outcome":null,"alertname":null,"alertstate":null,"scenario":"prompt-regression"},"v":"0.0001967"}
+{"m":{"pod":"eval-gate-859c49f79-8jc2g","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-5f64767bcd-zqsnr","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-5878b847cb-2fllt","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-84fc9689f-j5nhj","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-595888c597-6rk25","outcome":null,"alertname":null,"alertstate":null,"scenario":"drift"},"v":"0.0002095"}
+{"m":{"pod":"eval-gate-84fc9689f-hfd5v","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-66dcffcc7-l55d4","outcome":null,"alertname":null,"alertstate":null,"scenario":"outage"},"v":"0.0121327"}
+{"m":{"pod":"eval-gate-684f595959-dp5xj","outcome":null,"alertname":null,"alertstate":null,"scenario":"outage"},"v":"0.0011707"}
+{"m":{"pod":"eval-gate-7bc5cfc599-d8f7z","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-5995d7966c-54bhl","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+{"m":{"pod":"eval-gate-7bc5cfc599-5j2n2","outcome":null,"alertname":null,"alertstate":null,"scenario":"baseline"},"v":"0.0002219"}
+--- sum by (pod, outcome) (max_over_time(eval_attempts_total{namespace="eval-gate"}[30m]))
+{"m":{"pod":"eval-gate-859c49f79-4rpvh","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"320"}
+{"m":{"pod":"eval-gate-b88899db-dxhbv","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"60"}
+{"m":{"pod":"eval-gate-859c49f79-8jc2g","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"60"}
+{"m":{"pod":"eval-gate-5f64767bcd-zqsnr","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"60"}
+{"m":{"pod":"eval-gate-5878b847cb-2fllt","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"60"}
+{"m":{"pod":"eval-gate-84fc9689f-j5nhj","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"40"}
+{"m":{"pod":"eval-gate-595888c597-6rk25","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"140"}
+{"m":{"pod":"eval-gate-84fc9689f-hfd5v","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"100"}
+{"m":{"pod":"eval-gate-66dcffcc7-l55d4","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"28"}
+{"m":{"pod":"eval-gate-66dcffcc7-l55d4","outcome":"http_503","alertname":null,"alertstate":null,"scenario":null},"v":"343"}
+{"m":{"pod":"eval-gate-66dcffcc7-l55d4","outcome":"http_504","alertname":null,"alertstate":null,"scenario":null},"v":"441"}
+{"m":{"pod":"eval-gate-684f595959-dp5xj","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"9"}
+{"m":{"pod":"eval-gate-684f595959-dp5xj","outcome":"http_503","alertname":null,"alertstate":null,"scenario":null},"v":"44"}
+{"m":{"pod":"eval-gate-684f595959-dp5xj","outcome":"http_504","alertname":null,"alertstate":null,"scenario":null},"v":"16"}
+{"m":{"pod":"eval-gate-7bc5cfc599-d8f7z","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"40"}
+{"m":{"pod":"eval-gate-5995d7966c-54bhl","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"60"}
+{"m":{"pod":"eval-gate-7bc5cfc599-5j2n2","outcome":"ok","alertname":null,"alertstate":null,"scenario":null},"v":"80"}
+--- max by (pod) (max_over_time(eval_runs_total{namespace="eval-gate"}[30m]))
+{"m":{"pod":"eval-gate-859c49f79-4rpvh","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"16"}
+{"m":{"pod":"eval-gate-b88899db-dxhbv","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"3"}
+{"m":{"pod":"eval-gate-859c49f79-8jc2g","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"3"}
+{"m":{"pod":"eval-gate-5f64767bcd-zqsnr","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"3"}
+{"m":{"pod":"eval-gate-5878b847cb-2fllt","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"3"}
+{"m":{"pod":"eval-gate-84fc9689f-j5nhj","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"2"}
+{"m":{"pod":"eval-gate-595888c597-6rk25","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"7"}
+{"m":{"pod":"eval-gate-84fc9689f-hfd5v","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"5"}
+{"m":{"pod":"eval-gate-66dcffcc7-l55d4","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"7"}
+{"m":{"pod":"eval-gate-684f595959-dp5xj","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"3"}
+{"m":{"pod":"eval-gate-7bc5cfc599-d8f7z","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"2"}
+{"m":{"pod":"eval-gate-5995d7966c-54bhl","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"3"}
+{"m":{"pod":"eval-gate-7bc5cfc599-5j2n2","outcome":null,"alertname":null,"alertstate":null,"scenario":null},"v":"4"}
+--- ALERTS{alertname=~"Eval.*"}

@@ -1,0 +1,84 @@
+=== D4 (Provider outage timeouts and retry storm) | mode=local phase=both | 2026-12-10T09:16:32Z ===
+--- [D4/local/reproduce] Running outage scenario with retry-policy=storm ---
+Ran 20 cases: 4 ok, 16 errors, cost=$0.0121327, p50=23ms, p95=865ms
+DRILL FAULT ACTIVE: retry_storm (policy=storm; retries=6, backoff=0ms, circuit_breaker=off, budget=unbounded)
+{
+  "endpoint": "http://127.0.0.1:33019/v1/respond",
+  "started_at": "2026-12-10T09:16:32.895Z",
+  "ended_at": "2026-12-10T09:16:37.274Z",
+  "duration_ms": 4379,
+  "cases": 20,
+  "succeeded": 4,
+  "errors": 16,
+  "circuit_opened": false,
+  "tokens": {
+    "input": 7659,
+    "output": 28417,
+    "total": 36076
+  },
+  "cost_usd": 0.0121327,
+  "pricing_note": "mock (synthetic rate table, $0 real spend; no live model calls)",
+  "latency_ms": {
+    "p50": 23,
+    "p95": 865
+  },
+  "dataset_sha256": "sha256:6904f3714e9054ec5fde08be00512b4cfaaf21bce960a13ad44b0662be85f264",
+  "prompt_hash": "sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b",
+  "retry_policy": "storm",
+  "max_run_cost_usd": null,
+  "budget_exceeded": false,
+  "attempts": {
+    "total": 116,
+    "ok": 4,
+    "error": 112,
+    "retries": 96,
+    "by_outcome": {
+      "ok": 4,
+      "http_503": 49,
+      "http_504": 63
+    }
+  }
+}
+Captured OTLP gen_ai.chat spans during retry storm: 116
+PASS: D4 local reproduce verified retry storm amplifies attempts, cost, and OTLP spans.
+--- [D4/local/fix] Running outage scenario with retry-policy=safe and max-run-cost-usd=0.01 ---
+Ran 20 cases: 3 ok, 17 errors, cost=$0.0009787, p50=511ms, p95=938ms
+{
+  "endpoint": "http://127.0.0.1:46683/v1/respond",
+  "started_at": "2026-12-10T09:16:37.960Z",
+  "ended_at": "2026-12-10T09:16:40.271Z",
+  "duration_ms": 2311,
+  "cases": 20,
+  "succeeded": 3,
+  "errors": 17,
+  "circuit_opened": true,
+  "tokens": {
+    "input": 667,
+    "output": 2280,
+    "total": 2947
+  },
+  "cost_usd": 0.0009787,
+  "pricing_note": "mock (synthetic rate table, $0 real spend; no live model calls)",
+  "latency_ms": {
+    "p50": 511,
+    "p95": 938
+  },
+  "dataset_sha256": "sha256:6904f3714e9054ec5fde08be00512b4cfaaf21bce960a13ad44b0662be85f264",
+  "prompt_hash": "sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b",
+  "retry_policy": "safe",
+  "max_run_cost_usd": 0.01,
+  "budget_exceeded": false,
+  "attempts": {
+    "total": 23,
+    "ok": 3,
+    "error": 20,
+    "retries": 13,
+    "by_outcome": {
+      "ok": 3,
+      "http_503": 15,
+      "http_504": 5
+    }
+  }
+}
+Cost comparison: storm=$0.0121327 vs safe=$0.0009787
+PASS: D4 local fix verified safe retry policy bounds cost and trips circuit breaker/budget.

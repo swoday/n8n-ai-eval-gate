@@ -1,0 +1,6 @@
+$ npm run typecheck  (2026-12-09 09:16:42 GMT)
+
+> n8n-ai-eval-gate@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0

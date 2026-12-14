@@ -1,0 +1,17 @@
+=== post-drill state 2026-12-10 09:45:01 GMT
+OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector.eval-gate:4318
+EVAL_SCENARIO=baseline
+EVAL_JUDGE_MODE=fair
+EVAL_JUDGE_PROTOCOL=swap
+EVAL_RETRY_POLICY=safe
+NAME                              READY   STATUS    RESTARTS   AGE
+eval-gate-7bc5cfc599-5j2n2        1/1     Running   0          63s
+jaeger-6c667bf5b9-9hmhk           1/1     Running   0          12m
+otel-collector-5669dfdf65-m2bf6   1/1     Running   0          12m
+{"status":"ok","suite":"golden","scenario":"baseline","judge_mode":"fair","judge_protocol":"swap","retry_policy":"safe","drop_subworkflow_context":false,"active_faults":[],"cycles":6,"last_cycle_at":"2026-12-10T09:45:15.227Z","last_gate_pass":true,"last_pass_rate":1}
+NAME                          READY   STATUS    RESTARTS   AGE
+n8n-main-6944bcf99c-m868h     1/1     Running   0          43m
+n8n-worker-845cf8788f-4gv56   1/1     Running   0          43m
+n8n-worker-845cf8788f-rpbxh   1/1     Running   0          43m
+postgres-0                    1/1     Running   0          43m
+redis-6754c988c7-cq9zp        1/1     Running   0          43m

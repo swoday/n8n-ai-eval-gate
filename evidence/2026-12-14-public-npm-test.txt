@@ -1,0 +1,14 @@
+(raw vitest output, final run after README edits; the absolute checkout path was replaced with <repo> for the public copy; unredacted raw copy kept in the private project)
+
+ RUN  v5.1.2 <repo>
+
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+
+ Test Files  17 passed (17)
+      Tests  95 passed (95)
+   Start at  08:57:34
+   Duration  15.41s (tests 97%, import 2%, transform 1%)
+
+vitest rc=0

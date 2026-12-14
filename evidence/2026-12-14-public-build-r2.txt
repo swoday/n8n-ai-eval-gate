@@ -1,0 +1,7 @@
+$ npm run build
+# run 2026-12-14 09:09 GMT on staged public copy <repo>
+
+> n8n-ai-eval-gate@0.1.0 build
+> tsc -p .
+
+exit=0

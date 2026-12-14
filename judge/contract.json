@@ -1,0 +1,6 @@
+{
+  "judge_model_id": "mock-judge-v1",
+  "judge_family": "mock-judge",
+  "rubric_version": "support-reply-v1",
+  "prompt_hash": "sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0"
+}

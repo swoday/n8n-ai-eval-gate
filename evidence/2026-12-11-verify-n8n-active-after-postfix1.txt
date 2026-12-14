@@ -1,0 +1,5 @@
+== 2026-12-11 10:14:30 GMT the maintainer: active workflows in week-1 n8n after n8n-live-check (expect support classifier absent)
+Defaulted container "n8n-main" out of: n8n-main, wait-for-deps (init)
+Postgres 16 is outside the supported range and receives compatibility support only. Upgrade to Postgres 17 or newer.
+Acquiring database migration lock...
+rc=0

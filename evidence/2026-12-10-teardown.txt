@@ -1,0 +1,19 @@
+== 2026-12-10 09:46:03 GMT make netfix-down
+./scripts/box-netfix.sh down
+Detected iptables backends: legacy=/usr/sbin/iptables-legacy, nft=/usr/sbin/iptables-nft
+iptables-legacy FORWARD policy: DROP (k3d subnet: 172.18.0.0/16, bridge: br-6acb3daa2b18)
+PASS: removed iptables-legacy rules for 172.18.0.0/16 (br-6acb3daa2b18)
+rc=0
+== 09:46:03 make down
+k3d cluster delete n8n-qm
+[36mINFO[0m[0000] Deleting cluster 'n8n-qm'                    
+[36mINFO[0m[0014] Deleting cluster network 'k3d-n8n-qm'        
+[36mINFO[0m[0014] Deleting 1 attached volumes...               
+[36mINFO[0m[0014] Removing cluster details from default kubeconfig... 
+[36mINFO[0m[0014] Removing standalone kubeconfig file (if there is one)... 
+[36mINFO[0m[0014] Successfully deleted cluster n8n-qm!         
+rc=0
+== k3d cluster list
+NAME   SERVERS   AGENTS   LOADBALANCER
+== k3d containers
+0

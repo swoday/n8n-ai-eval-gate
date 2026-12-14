@@ -1,0 +1,83 @@
+$ npm test (09:30:01 GMT)
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+
+ Test Files  12 passed (12)
+      Tests  48 passed (48)
+   Start at  09:30:01
+   Duration  2.23s (tests 93%, import 4%, transform 2%, worker 1%)
+
+exit=0
+$ npm run typecheck (09:30:03 GMT)
+
+> n8n-ai-eval-gate@0.1.0 typecheck
+> tsc --noEmit
+
+exit=0
+$ npm run lint (09:30:04 GMT)
+
+> n8n-ai-eval-gate@0.1.0 lint
+> eslint .
+
+exit=0
+$ npm run build (09:30:05 GMT)
+
+> n8n-ai-eval-gate@0.1.0 build
+> tsc -p .
+
+exit=0
+$ make lint-deploy (09:30:06 GMT)
+=== [1/5] yamllint ===
+yamllint -c .yamllint deploy .github/workflows
+=== [2/5] kubeconform (deploy/k8s/) ===
+Summary: 10 resources found in 10 files - Valid: 8, Invalid: 0, Errors: 0, Skipped: 2
+Parsed summary: valid=8 invalid=0 errors=0 skipped=2
+=== [3/5] Grafana dashboard JSON check ===
+jq empty deploy/grafana/ai-quality.json && echo "PASS: deploy/grafana/ai-quality.json is valid JSON"
+PASS: deploy/grafana/ai-quality.json is valid JSON
+=== [4/5] shellcheck ===
+shellcheck scripts/*.sh tests/obs/*.sh
+=== [5/5] helm template check (kube-prometheus-stack + values-ai-quality.yaml) ===
+Pulled: ghcr.io/prometheus-community/charts/kube-prometheus-stack:94.2.2
+Digest: sha256:7aa8ea5df43747e21f92b565d0a57ec35e70b0b971212d7e3d08a274dd9b5864
+PASS: helm template includes both n8n-grafana-dashboard and ai-quality-grafana-dashboard
+exit=0
+$ SKIP_CHECKS=1 bash scripts/ci-local.sh
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=14ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 14       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: PASS
+exit=0
+$ SKIP_CHECKS=1 SCENARIO=prompt-regression bash scripts/ci-local.sh
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0001967, p50=1ms, p95=13ms
+Graded 20 cases: 16 passed, 4 failed (pass_rate=0.8000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=4, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.8      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.8      | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 13       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0001967 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (4): g11, g12, g13, g14
+Overall Gate: FAIL
+exit=1

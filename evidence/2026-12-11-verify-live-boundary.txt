@@ -1,0 +1,38 @@
+== 2026-12-11 09:26:27 GMT A. code egress allow-list inside the eval-gate pod: run against a non-allowlisted host
+Error: egress_blocked: endpoint host "example.com" is not in EVAL_ALLOWED_HOSTS (127.0.0.1, localhost, ::1, *.svc, *.svc.cluster.local, *.n8n, *.eval-gate)
+command terminated with exit code 2
+exit=2
+== B. raw network egress from the pod (NOT through eval-runner) to show what the NetworkPolicy alone does on this box
+RAW_EGRESS_BLOCKED fetch failed
+== C. pod security as running
+NAME                              READY   SA_TOKEN   RUNASNONROOT
+eval-gate-5478ff686f-wdvdd        true    false      true
+jaeger-d99bc5dc4-n8wd2            true    false      true
+otel-collector-6d58d4b956-jz47f   true    false      true
+uid=1000(node) gid=1000(node) groups=1000(node)
+ls: /var/run/secrets/kubernetes.io/serviceaccount: No such file or directory
+touch: /app/x: Read-only file system
+touch_rc=1
+NAME                   POD-SELECTOR                            AGE
+allow-eval-gate        app.kubernetes.io/name=eval-gate        4m12s
+allow-jaeger           app.kubernetes.io/name=jaeger           4m12s
+allow-otel-collector   app.kubernetes.io/name=otel-collector   4m12s
+default-deny-all       <none>                                  4m12s
+== 2026-12-11 09:26:28 GMT D. kill switch: scale eval-gate to 0
+deployment.apps/eval-gate scaled
+pod/eval-gate-5478ff686f-wdvdd condition met
+No resources found in eval-gate namespace.
+{"status":"success","data":{"resultType":"vector","result":[]}}
+{"status":"success","data":{"resultType":"vector","result":[]}}
+== 2026-12-11 09:27:16 GMT E. resume: scale eval-gate to 1
+deployment.apps/eval-gate scaled
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 0 of 1 updated replicas are available...
+deployment "eval-gate" successfully rolled out
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","container":"eval-gate","endpoint":"metrics","instance":"10.42.1.12:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-5478ff686f-d7f6x","service":"eval-gate"},"value":[1796981279.647,"1"]}]}}
+== 2026-12-11 09:27:59 GMT done
+== 2026-12-11 09:28:06 GMT F. why did raw egress fail? error cause + an in-cluster target the policy should also block
+RAW_EGRESS_BLOCKED fetch failed UND_ERR_SOCKET
+INCLUSTER_EGRESS_ALLOWED status 200
+DNS example.com 198.18.128.17
+Conclusion (the maintainer): the code allow-list blocks a non-allowlisted endpoint inside the pod (exit 2, egress_blocked, before any request). The NetworkPolicies are applied but NOT enforced on this box: in-cluster egress from eval-gate to Grafana is ALLOWED (status 200) although default-deny-all + allow-eval-gate should block it (k3s skipped its policy controller: ipset kernel error, see 2026-12-11-verifier-netpol-probe.txt). The raw external fetch failed with a socket error at the box's own network layer (DNS answered 198.18.x), not because of the policy. Pod security is enforced as running: uid 1000, no service-account token mounted, read-only root filesystem. Kill switch: scale to 0 -> no eval-gate pods, Prometheus up{namespace=eval-gate} empty; scale to 1 -> rollout ok, up==1.

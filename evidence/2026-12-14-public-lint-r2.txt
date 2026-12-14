@@ -1,0 +1,3 @@
+$ npx eslint .
+# run 2026-12-14 09:09 GMT on staged public copy <repo>
+exit=0

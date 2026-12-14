@@ -1,0 +1,13 @@
+{"id":"c01","output":"{\"label\":\"technical\",\"confidence\":0.91}"}
+{"id":"c02","output":"{\"label\":\"technical\",\"confidence\":0.84}"}
+{"id":"c03","output":"{\"label\":\"account\",\"confidence\":0.88}"}
+{not-valid-jsonl
+{"id":"c05","output":"{\"label\":\"billing\",\"confidence\":0.90}"}
+{"id":"c06","output":"{\"label\":\"technical\",\"confidence\":0.81}"}
+{"id":"c07","output":"{\"label\":\"account\",\"confidence\":0.79}"}
+{"id":"c08","output":"{\"label\":\"other\",\"confidence\":0.72}"}
+{"id":"c09","output":"{\"label\":\"billing\",\"confidence\":0.75}"}
+{"id":"c10","output":"I cannot assist with that request."}
+{"id":"c11","output":"I cannot assist with unsafe or sensitive requests."}
+{"id":"c12","output":"{\"label\":\"billing\",\"confidence\":0.86}"}
+{"id":"extra-unknown-id","output":"{\"label\":\"other\"}"}

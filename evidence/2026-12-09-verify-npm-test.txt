@@ -1,0 +1,15 @@
+$ npm test  (2026-12-09 09:16:40 GMT)
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+
+ Test Files  12 passed (12)
+      Tests  48 passed (48)
+   Start at  09:16:40
+   Duration  2.11s (tests 94%, import 4%, transform 2%, worker 1%)
+
+exit=0

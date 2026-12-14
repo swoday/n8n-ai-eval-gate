@@ -1,0 +1,173 @@
+== 2026-12-10 09:01:19 GMT make preflight
+./scripts/preflight.sh
+=== Host Preflight: 2026-12-10T09:01:19Z ===
+PASS: docker daemon reachable (server 26.1.5+dfsg1)
+PASS: required tool 'make' present (/usr/bin/make)
+PASS: required tool 'k3d' present (<local path>)
+PASS: required tool 'kubectl' present (<local path>)
+PASS: required tool 'helm' present (<local path>)
+PASS: required tool 'k6' present (<local path>)
+PASS: helper/lint tool 'jq' present (/usr/bin/jq)
+PASS: helper/lint tool 'curl' present (/usr/bin/curl)
+PASS: helper/lint tool 'shellcheck' present (<local path>)
+PASS: helper/lint tool 'yamllint' present (<local path>)
+PASS: helper/lint tool 'kubeconform' present (<local path>)
+PASS: MemAvailable 13139996 kB (12.53 GiB / 15.63 GiB total, SwapTotal=0 kB)
+PASS: free disk on <local path>: 90.23 GiB (94612028 kB)
+--- Kernel & iptables backend ---
+kernel: 6.12.115+
+backend iptables-nft: /usr/sbin/iptables-nft
+backend iptables-legacy: /usr/sbin/iptables-legacy
+kernel flags: # CONFIG_NETFILTER_XT_MATCH_STATISTIC is not set;# CONFIG_VXLAN is not set;
+=== Preflight summary: 0 failure(s), 0 warning(s) ===
+PASS: preflight checks passed
+rc=0
+== 2026-12-10 09:01:19 GMT make up
+[36mINFO[0m[0000] Using config file k3d/cluster.yaml (k3d.io/v1alpha5#simple) 
+[36mINFO[0m[0000] portmapping '8080:80' targets the loadbalancer: defaulting to [servers:*:proxy agents:*:proxy] 
+[36mINFO[0m[0000] Prep: Network                                
+[36mINFO[0m[0000] Created network 'k3d-n8n-qm'                 
+[36mINFO[0m[0000] Created image volume k3d-n8n-qm-images       
+[36mINFO[0m[0000] Starting new tools node...                   
+[36mINFO[0m[0000] Pulling image 'ghcr.io/k3d-io/k3d-tools:5.9.0' 
+[36mINFO[0m[0001] Starting node 'k3d-n8n-qm-tools'             
+box-netfix(wait-rules): added scoped iptables-legacy rules for 172.18.0.0/16 (br-6acb3daa2b18, br_netfilter + legacy FORWARD DROP)
+[36mINFO[0m[0001] Creating node 'k3d-n8n-qm-server-0'          
+[36mINFO[0m[0001] Pulling image 'docker.io/rancher/k3s:v1.35.5-k3s1' 
+[36mINFO[0m[0004] Creating node 'k3d-n8n-qm-agent-0'           
+[36mINFO[0m[0004] Creating LoadBalancer 'k3d-n8n-qm-serverlb'  
+[36mINFO[0m[0004] Pulling image 'ghcr.io/k3d-io/k3d-proxy:5.9.0' 
+[36mINFO[0m[0006] Using the k3d-tools node to gather environment information 
+[36mINFO[0m[0007] HostIP: using network gateway 172.18.0.1 address 
+[36mINFO[0m[0007] Starting cluster 'n8n-qm'                    
+[36mINFO[0m[0007] Starting servers...                          
+[36mINFO[0m[0007] Starting node 'k3d-n8n-qm-server-0'          
+[36mINFO[0m[0012] Starting agents...                           
+[36mINFO[0m[0012] Starting node 'k3d-n8n-qm-agent-0'           
+[36mINFO[0m[0015] Starting helpers...                          
+[36mINFO[0m[0015] Starting node 'k3d-n8n-qm-serverlb'          
+[36mINFO[0m[0021] Injecting records for hostAliases (incl. host.k3d.internal) and for 3 network members into CoreDNS configmap... 
+[36mINFO[0m[0023] Cluster 'n8n-qm' created successfully!       
+[36mINFO[0m[0023] You can now use it like this:                
+kubectl cluster-info
+node/k3d-n8n-qm-server-0 condition met
+node/k3d-n8n-qm-agent-0 condition met
+PASS: K05 nodes Ready (k3d-n8n-qm-server-0, k3d-n8n-qm-agent-0)
+rc=0
+== 2026-12-10 09:01:43 GMT make netfix
+./scripts/box-netfix.sh up
+Detected iptables backends: legacy=/usr/sbin/iptables-legacy, nft=/usr/sbin/iptables-nft
+iptables-legacy FORWARD policy: DROP (k3d subnet: 172.18.0.0/16, bridge: br-6acb3daa2b18)
+Scoped iptables-legacy rules already present for 172.18.0.0/16 (br-6acb3daa2b18); verifying pod egress...
+Waiting for expected cluster nodes to be Ready: node/k3d-n8n-qm-server-0 node/k3d-n8n-qm-agent-0...
+node/k3d-n8n-qm-server-0 condition met
+node/k3d-n8n-qm-agent-0 condition met
+PASS: K05 nodes Ready (k3d-n8n-qm-server-0, k3d-n8n-qm-agent-0)
+Waiting for CoreDNS in kube-system to be Ready...
+pod/coredns-8db54c48d-7hwfm condition met
+Checking pod DNS/egress via busybox nslookup registry-1.docker.io...
+Server:		10.43.0.10
+Address:	10.43.0.10:53
+
+Non-authoritative answer:
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc00:10e1:624c:6be5:42b1
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc02:3fec:f51:3cde:607c
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc01:659c:d13a:cc6c:c3ea
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc01:9916:7579:48c1:3ec7
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc02:d95c:2dbd:9b99:8992
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc00:4475:dfbf:4fa6:29b9
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc01:6339:7990:8322:6afc
+Name:	registry-1.docker.io
+Address: 2600:1f18:2148:bc02:9681:787e:6f96:3f3
+
+Non-authoritative answer:
+Name:	registry-1.docker.io
+Address: 98.88.58.181
+Name:	registry-1.docker.io
+Address: 32.199.21.222
+Name:	registry-1.docker.io
+Address: 34.192.177.240
+Name:	registry-1.docker.io
+Address: 3.229.54.15
+Name:	registry-1.docker.io
+Address: 52.200.229.84
+Name:	registry-1.docker.io
+Address: 34.197.103.43
+Name:	registry-1.docker.io
+Address: 3.208.251.245
+Name:	registry-1.docker.io
+Address: 3.214.189.82
+
+pod "netfix-egress-check" deleted from default namespace
+PASS: rules already present for 172.18.0.0/16 (both nodes Ready and egress verified)
+rc=0
+== 2026-12-10 09:01:57 GMT make deploy
+kubectl apply -k k8s/base
+namespace/n8n created
+configmap/n8n-config created
+configmap/redis-config created
+secret/n8n-secret created
+secret/postgres-secret created
+service/n8n-main created
+service/n8n-worker created
+service/postgres created
+service/redis created
+deployment.apps/n8n-main created
+deployment.apps/n8n-worker created
+deployment.apps/redis created
+statefulset.apps/postgres created
+rc=0
+== 2026-12-10 09:01:57 GMT make monitoring
+kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+namespace/monitoring created
+kubectl create configmap n8n-grafana-dashboard \
+	--namespace monitoring \
+	--from-file=n8n-queue-mode.json=monitoring/dashboards/n8n-queue-mode.json \
+	--dry-run=client -o yaml | kubectl apply -f -
+configmap/n8n-grafana-dashboard created
+helm upgrade --install kube-prometheus-stack oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
+	--version 94.2.2 \
+	--namespace monitoring --create-namespace \
+	-f monitoring/kube-prometheus-stack-values.yaml \
+	--wait --timeout 5m
+Release "kube-prometheus-stack" does not exist. Installing it now.
+Pulled: ghcr.io/prometheus-community/charts/kube-prometheus-stack:94.2.2
+Digest: sha256:7aa8ea5df43747e21f92b565d0a57ec35e70b0b971212d7e3d08a274dd9b5864
+NAME: kube-prometheus-stack
+LAST DEPLOYED: Thu Dec 10 09:02:00 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+NOTES:
+kube-prometheus-stack has been installed. Check its status by running:
+  kubectl --namespace monitoring get pods -l "release=kube-prometheus-stack"
+
+Get Grafana 'admin' user password by running:
+
+  kubectl --namespace monitoring get secrets kube-prometheus-stack-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+  export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=kube-prometheus-stack" -oname)
+  kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+  kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+kubectl apply -f monitoring/n8n-servicemonitor.yaml
+servicemonitor.monitoring.coreos.com/n8n-metrics created
+kubectl apply -f monitoring/n8n-alerts.yaml
+prometheusrule.monitoring.coreos.com/n8n-queue-mode-alerts created
+rc=0
+== done 09:02:37

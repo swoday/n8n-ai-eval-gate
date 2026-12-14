@@ -1,0 +1,4 @@
+== 2026-12-11 10:34:52 GMT the maintainer: in-cluster gate state after fix2 image (eval-gate pod logs tail + healthz via port-forward)
+eval-runner serve listening on http://0.0.0.0:9464 (scenario=baseline, judge_mode=fair, judge_protocol=swap, retry_policy=safe, drop_subworkflow_context=false, interval=15s)
+{"status":"ok","suite":"golden","scenario":"baseline","judge_mode":"fair","judge_protocol":"swap","retry_policy":"safe","drop_subworkflow_context":false,"active_faults":[],"cycles":204,"last_cycle_at":"2026-12-11T10:34:42.621Z","last_gate_pass":true,"last_pass_rate":1}
+eval_gate_status{scenario="baseline",suite="golden"} 1

@@ -1,0 +1,12 @@
+Blindness audit (the maintainer, 10 Dec 2026): builder-agent transcripts written during the 09:00-09:17 GMT build run; checks every tool_calls argument for answer-key/sealed, sealed-hold, answer-key (any), git history commands, .git/
+<internal-id> tool_calls=47 key_or_git_hits=0
+<internal-id> tool_calls=51 key_or_git_hits=0
+<internal-id> tool_calls=102 key_or_git_hits=3
+   {"name": "run_command", "args": {"CommandLine": "find . -maxdepth 4 -not -path './.git*' -not -path './node_modules*' -not -path './answer-key*' -not -path './dist*' | sort", "WaitMsBeforeAsync": 5000, "toolSummary": "List project files"}}
+   {"name": "exit_plan_mode", "args": {"plan": "# Day 4 Implementation Plan: n8n-ai-eval-gate Drills D1\u2013D5 + RUNBOOK\n\n## Hard Constraints (MUST obey at all times)\n- Do NOT edit `PLAN.md`. Existing `grade` / `run` / `mock-provider` default behavior, output shape, and exit codes (0/1/2) are frozen; all changes are ADDITIVE. All 48 existing tests must stay green.\n- BLIND KEY: Never read, list, 
+   {"name": "define_subagent", "args": {"Description": "Focused worker subagent with file read/write/edit and shell command tools for narrow tasks inside n8n-ai-eval-gate.", "EnableMCPTools": false, "EnableSubagentTools": false, "EnableWriteTools": true, "Name": "worker", "SystemPrompt": "You are a focused implementation subagent inside <local path>\nStrict rules:\n
+<internal-id> tool_calls=33 key_or_git_hits=0
+<internal-id> tool_calls=14 key_or_git_hits=0
+TOTAL tool_calls=247 hits=3
+Errors in transcripts:
+Verdict: all 3 hits are exclusions or rule text, not accesses: a find that EXCLUDES ./answer-key* and ./.git* (-not -path), the plan text restating the blind-key rule, and the subagent system prompt restating the rules. 0 tool calls opened, listed or searched answer-key/sealed, the hold dir or git history. Files were also physically absent from the project during the run (moved 09:00 GMT, restored after this audit). 0 transcript errors; 0 guard blocks recorded in transcripts.

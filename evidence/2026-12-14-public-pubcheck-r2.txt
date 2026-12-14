@@ -1,0 +1,23 @@
+$ bash plan/2026-12-14-pubcheck-public.sh <repo>
+== shared pubcheck rc=1 (report file evidence/*-public-pubcheck.txt is excluded from its own scan: it quotes the hits)
+./src/judge/families.ts:21:  "[allow-listed model id]": "google",
+./src/judge/families.ts:22:  "[allow-listed model id]": "google",
+
+PUBCHECK FAIL: 2 lines, files: 0
+== allow-listed hits (reason: model-family table is product data): 2
+./src/judge/families.ts:21:  "[allow-listed model id]": "google",
+./src/judge/families.ts:22:  "[allow-listed model id]": "google",
+== unexplained needle hits: 0
+
+== flagged file names: 0
+
+== email-like strings (non-example): 0
+
+== token/secret patterns: 0
+
+== internal absolute paths (incl. answer-key): 0
+
+PUBLIC CHECK PASS: 0 unexplained hits
+exit=0
+
+Note added in r3: in this saved copy, the two allow-listed model ids quoted from src/judge/families.ts are replaced with "[allow-listed model id]" so the saved report does not itself trip the publish scan. The scan result (exit 0, 0 unexplained hits, 2 allow-listed hits) is unchanged.

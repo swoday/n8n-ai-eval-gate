@@ -1,0 +1,15 @@
+$ npx vitest run
+# run 2026-12-14 09:12 GMT on staged public copy <repo>
+
+ RUN  v5.1.2 <repo>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  17 passed (17)
+      Tests  95 passed (95)
+   Start at  09:12:56
+   Duration  14.66s (tests 94%, transform 4%, import 2%)
+
+exit=0

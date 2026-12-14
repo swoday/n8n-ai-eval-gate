@@ -1,0 +1,48 @@
+=== o03-grafana-dashboard: 2026-12-10T09:36:05Z ===
+Starting port-forward for svc/kube-prometheus-stack-grafana (127.0.0.1:13001:80)...
+Grafana port-forward ready on attempt 2/45.
+
+--- [1/4] Checking GET /api/health ---
+{
+  "database": "ok",
+  "version": "13.3.2",
+  "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+}
+
+--- [2/4] Checking GET /api/datasources ---
+Found Prometheus datasource uid=prometheus
+
+--- [3/4] Checking GET /api/dashboards/uid/ai-quality ---
+Dashboard uid=ai-quality loaded with 12 panels:
+  [1] Gate Status (stat)
+  [2] Eval Pass Rate (stat)
+  [3] Human Queue Size (stat)
+  [4] Cost per Run (Mock USD) (timeseries)
+  [5] Tokens Rate by Direction (timeseries)
+  [6] Latency p50 / p95 (timeseries)
+  [7] Judge Verdicts (timeseries)
+  [8] Baseline vs Current Pass Rate (timeseries)
+  [9] Run Cost (Last Run) vs Budget (Mock USD) (timeseries)
+  [10] Attempts & Retries Rate (timeseries)
+  [11] Circuit Breaker State (stat)
+  [12] Drill Faults Active (stat)
+
+--- [4/4] Querying every panel target via POST /api/ds/query (up to 60s each) ---
+>> [Gate Status (A)] OK (attempt 1/20, frames=1, points=10): eval_gate_status{suite="golden"}
+>> [Eval Pass Rate (A)] OK (attempt 1/20, frames=1, points=10): eval_pass_rate{suite="golden"}
+>> [Human Queue Size (A)] OK (attempt 1/20, frames=1, points=10): eval_human_queue_size{suite="golden"}
+>> [Cost per Run (Mock USD) (A)] OK (attempt 1/20, frames=1, points=10): sum by (suite, scenario) (eval_cost_usd{suite="golden"}) / clamp_min(sum by (suite, scenario) (eval_runs_total{suite="golden"}), 1)
+>> [Tokens Rate by Direction (A)] OK (attempt 1/20, frames=2, points=9): sum by (direction) (rate(eval_tokens_total{suite="golden"}[5m]))
+>> [Latency p50 / p95 (A)] OK (attempt 1/20, frames=1, points=9): histogram_quantile(0.50, sum by (le) (rate(eval_latency_seconds_bucket{suite="golden"}[5m])))
+>> [Latency p50 / p95 (B)] OK (attempt 1/20, frames=1, points=9): histogram_quantile(0.95, sum by (le) (rate(eval_latency_seconds_bucket{suite="golden"}[5m])))
+>> [Judge Verdicts (A)] OK (attempt 1/20, frames=2, points=10): sum by (verdict) (eval_judge_verdicts_total{suite="golden"})
+>> [Baseline vs Current Pass Rate (A)] OK (attempt 1/20, frames=1, points=10): eval_pass_rate{suite="golden"}
+>> [Baseline vs Current Pass Rate (B)] OK (attempt 1/20, frames=1, points=10): eval_baseline_pass_rate{suite="golden"}
+>> [Run Cost (Last Run) vs Budget (Mock USD) (A)] OK (attempt 1/20, frames=1, points=10): eval_run_cost_usd{suite="golden"}
+>> [Run Cost (Last Run) vs Budget (Mock USD) (B)] OK (attempt 1/20, frames=1, points=10): eval_run_cost_budget_usd{suite="golden"}
+>> [Attempts & Retries Rate (A)] OK (attempt 1/20, frames=1, points=9): sum by (outcome) (rate(eval_attempts_total{suite="golden"}[5m]))
+>> [Attempts & Retries Rate (B)] OK (attempt 1/20, frames=1, points=9): sum by (retry_policy) (rate(eval_retries_total{suite="golden"}[5m]))
+>> [Circuit Breaker State (A)] OK (attempt 1/20, frames=1, points=10): eval_circuit_state{suite="golden"}
+>> [Drill Faults Active (A)] OK (attempt 1/20, frames=1, points=10): sum(eval_drill_fault)
+
+PASS: o03-grafana-dashboard verified Grafana /api/health, datasource=prometheus, dashboard=ai-quality (12 panels), and 16 non-empty /api/ds/query panel queries

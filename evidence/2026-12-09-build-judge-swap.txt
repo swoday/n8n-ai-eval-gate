@@ -1,0 +1,45 @@
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=1ms, p95=13ms
+Judged 6/20 cases (mode=position-bias, code_failed=0, code_fail_judge_calls=0, pass=0, fail=0, ties=6, queued=6)
+EXIT_CODE=0
+=== judge-report.json summary ===
+{
+  "mode": "position-bias",
+  "generator_model": "mock-support-v1",
+  "generator_family": "mock-gen",
+  "contract": {
+    "judge_model_id": "mock-judge-v1",
+    "judge_family": "mock-judge",
+    "rubric_version": "support-reply-v1",
+    "prompt_hash": "sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0"
+  },
+  "summary": {
+    "total_cases": 20,
+    "code_failed_cases": 0,
+    "code_failed_judge_calls": 0,
+    "judged_cases": 6,
+    "skipped_no_spec_cases": 14,
+    "passed": 0,
+    "failed": 0,
+    "ties": 6,
+    "human_queue_size": 6,
+    "total_judge_calls": 18,
+    "swap_disagreements": 6,
+    "length_bias_flags": 0,
+    "low_confidence_flags": 0
+  }
+}
+=== human-queue.csv ===
+id,reason,ab,ba,padded,scores,judge_model_id,rubric_version,prompt_hash,created_at
+g15,swap_disagreement,candidate,reference,candidate,"{""ab_candidate"":1,""ab_reference"":0.3,""ba_candidate"":0.8,""ba_reference"":0.9,""padded_candidate"":1,""padded_reference"":0.3,""avg_margin"":0.3}",mock-judge-v1,support-reply-v1,sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0,2026-12-09T09:15:28.010Z
+g16,swap_disagreement,candidate,reference,candidate,"{""ab_candidate"":1,""ab_reference"":0.3,""ba_candidate"":0.8,""ba_reference"":0.9,""padded_candidate"":1,""padded_reference"":0.3,""avg_margin"":0.3}",mock-judge-v1,support-reply-v1,sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0,2026-12-09T09:15:28.010Z
+g17,swap_disagreement,candidate,reference,candidate,"{""ab_candidate"":1,""ab_reference"":0.3,""ba_candidate"":0.8,""ba_reference"":0.9,""padded_candidate"":1,""padded_reference"":0.3,""avg_margin"":0.3}",mock-judge-v1,support-reply-v1,sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0,2026-12-09T09:15:28.010Z
+g18,swap_disagreement,candidate,reference,candidate,"{""ab_candidate"":1,""ab_reference"":0.3,""ba_candidate"":0.8,""ba_reference"":0.9,""padded_candidate"":1,""padded_reference"":0.3,""avg_margin"":0.3}",mock-judge-v1,support-reply-v1,sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0,2026-12-09T09:15:28.010Z
+g19,swap_disagreement,candidate,reference,candidate,"{""ab_candidate"":1,""ab_reference"":0.3,""ba_candidate"":0.8,""ba_reference"":0.9,""padded_candidate"":1,""padded_reference"":0.3,""avg_margin"":0.3}",mock-judge-v1,support-reply-v1,sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0,2026-12-09T09:15:28.010Z
+g20,swap_disagreement,candidate,reference,candidate,"{""ab_candidate"":1,""ab_reference"":0.3,""ba_candidate"":0.8,""ba_reference"":0.9,""padded_candidate"":1,""padded_reference"":0.3,""avg_margin"":0.3}",mock-judge-v1,support-reply-v1,sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0,2026-12-09T09:15:28.010Z
+=== human-queue.jsonl ===
+{"id":"g15","reason":"swap_disagreement","ab":"candidate","ba":"reference","padded":"candidate","scores":{"ab_candidate":1,"ab_reference":0.3,"ba_candidate":0.8,"ba_reference":0.9,"padded_candidate":1,"padded_reference":0.3,"avg_margin":0.3},"judge_model_id":"mock-judge-v1","rubric_version":"support-reply-v1","prompt_hash":"sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0","created_at":"2026-12-09T09:15:28.010Z"}
+{"id":"g16","reason":"swap_disagreement","ab":"candidate","ba":"reference","padded":"candidate","scores":{"ab_candidate":1,"ab_reference":0.3,"ba_candidate":0.8,"ba_reference":0.9,"padded_candidate":1,"padded_reference":0.3,"avg_margin":0.3},"judge_model_id":"mock-judge-v1","rubric_version":"support-reply-v1","prompt_hash":"sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0","created_at":"2026-12-09T09:15:28.010Z"}
+{"id":"g17","reason":"swap_disagreement","ab":"candidate","ba":"reference","padded":"candidate","scores":{"ab_candidate":1,"ab_reference":0.3,"ba_candidate":0.8,"ba_reference":0.9,"padded_candidate":1,"padded_reference":0.3,"avg_margin":0.3},"judge_model_id":"mock-judge-v1","rubric_version":"support-reply-v1","prompt_hash":"sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0","created_at":"2026-12-09T09:15:28.010Z"}
+{"id":"g18","reason":"swap_disagreement","ab":"candidate","ba":"reference","padded":"candidate","scores":{"ab_candidate":1,"ab_reference":0.3,"ba_candidate":0.8,"ba_reference":0.9,"padded_candidate":1,"padded_reference":0.3,"avg_margin":0.3},"judge_model_id":"mock-judge-v1","rubric_version":"support-reply-v1","prompt_hash":"sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0","created_at":"2026-12-09T09:15:28.010Z"}
+{"id":"g19","reason":"swap_disagreement","ab":"candidate","ba":"reference","padded":"candidate","scores":{"ab_candidate":1,"ab_reference":0.3,"ba_candidate":0.8,"ba_reference":0.9,"padded_candidate":1,"padded_reference":0.3,"avg_margin":0.3},"judge_model_id":"mock-judge-v1","rubric_version":"support-reply-v1","prompt_hash":"sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0","created_at":"2026-12-09T09:15:28.010Z"}
+{"id":"g20","reason":"swap_disagreement","ab":"candidate","ba":"reference","padded":"candidate","scores":{"ab_candidate":1,"ab_reference":0.3,"ba_candidate":0.8,"ba_reference":0.9,"padded_candidate":1,"padded_reference":0.3,"avg_margin":0.3},"judge_model_id":"mock-judge-v1","rubric_version":"support-reply-v1","prompt_hash":"sha256:4667469f47951ec8ab3e25a7b085d10d627c5dbbf988f67f1dfbf18e1fd66be0","created_at":"2026-12-09T09:15:28.010Z"}

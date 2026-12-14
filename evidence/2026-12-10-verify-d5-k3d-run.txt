@@ -1,0 +1,34 @@
+=== D5 (Trace gap (sub-workflow span missing context)) | mode=k3d phase=both | 2026-12-10T09:43:25Z ===
+--- [D5/k3d/reproduce] Injecting MOCK_DROP_SUBWORKFLOW_CONTEXT=1 ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+Trace Check (jaeger): traces=12, total_spans=184, orphan_traces=10
+Sub-workflow spans (n8n.subworkflow.classify): total=10, linked=0, orphan=10, all_linked=false
+  trace=5b2dcb11e70e0ae8b2102eaa65f83a91 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=587e26e5b7be112a4de9ae52e6be7532 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=0f325dd6de9c029a478910cc113d2714 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=3d3ab31c959b44bcf179ee7b606ce878 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=e59f94810b1b813c8013c0076e82016e spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=d4207e3dde202a2a7331b9d3826e8b2f spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=78a5a270099a54b515a1a1cae13cf70b spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=78177a6d6a5e53ab2a9c27c0edd580d9 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=85c943db684c6a9465349b37038e63be spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=a0f90b310b3196d305cbbb33d5a568af spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=0bb64a04c5d26fbe886985ae1501214d spans=87 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=0/0 orphan=false
+  trace=a32fca9dcd44d40ee0cc1d78bad24847 spans=87 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=0/0 orphan=false
+PASS: D5 k3d reproduce verified orphan traces in Jaeger.
+--- [D5/k3d/fix] Unsetting MOCK_DROP_SUBWORKFLOW_CONTEXT ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+Trace Check (jaeger): traces=2, total_spans=214, orphan_traces=0
+Sub-workflow spans (n8n.subworkflow.classify): total=40, linked=40, orphan=0, all_linked=true
+  trace=413bb16b4a5c12912854ecc059c4ab76 spans=107 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=20/20 orphan=false
+  trace=edf53493a74141eabbc80648a87c46f1 spans=107 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=20/20 orphan=false
+PASS: D5 k3d fix verified linked traces in Jaeger.
+exit=0

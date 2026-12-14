@@ -1,0 +1,26 @@
+== 2026-12-11 10:36:38 GMT the maintainer: new terminating-pod test against the OLD find_main_pod (expect FAIL)
++ === Copying, importing, and publishing <local path> ===
++ === Probing live webhook /webhook/eval-support-classifier ===
++ Webhook probe HTTP status: 200
++ === Running eval against live n8n webhook ===
++ Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=12ms
++ Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
++ PASS: n8n-live-check pass_rate=1 (20/20) p95=12ms
++
+
+ ❯ test/workflow.test.ts:345:34
+    343|       const terminating = await runLiveCheck({ STUB_TERMINATING: "1" }…
+    344|       expect(terminating.code, `${terminating.stdout}\n${terminating.s…
+    345|       expect(terminating.stdout).toContain("Using main pod: n8n-main-n…
+       |                                  ^
+    346|       expect(terminating.stderr).not.toContain("NotFound");
+    347|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:36:39
+   Duration  1.91s (tests 97%, import 2%, transform 1%)
+

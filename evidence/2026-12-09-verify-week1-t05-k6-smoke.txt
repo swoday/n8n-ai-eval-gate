@@ -1,0 +1,168 @@
+=== t05-k6-smoke: 2026-12-09T09:28:44Z ===
+BASE_URL unset/empty; starting port-forward for svc/n8n-main (15678:5678)...
+Running k6 load test against http://127.0.0.1:15678...
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: <local path>
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 5 max VUs, 1m5s max duration (incl. graceful stop):
+              * default: Up to 5 looping VUs for 35s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 1/5 VUs, 1 complete and 0 interrupted iterations
+default   [   3% ] 1/5 VUs  01.0s/35.0s
+
+running (0m02.0s), 1/5 VUs, 3 complete and 0 interrupted iterations
+default   [   6% ] 1/5 VUs  02.0s/35.0s
+
+running (0m03.0s), 2/5 VUs, 4 complete and 0 interrupted iterations
+default   [   9% ] 2/5 VUs  03.0s/35.0s
+
+running (0m04.0s), 2/5 VUs, 8 complete and 0 interrupted iterations
+default   [  11% ] 2/5 VUs  04.0s/35.0s
+
+running (0m05.0s), 2/5 VUs, 12 complete and 0 interrupted iterations
+default   [  14% ] 2/5 VUs  05.0s/35.0s
+
+running (0m06.0s), 3/5 VUs, 17 complete and 0 interrupted iterations
+default   [  17% ] 3/5 VUs  06.0s/35.0s
+
+running (0m07.0s), 3/5 VUs, 23 complete and 0 interrupted iterations
+default   [  20% ] 3/5 VUs  07.0s/35.0s
+
+running (0m08.0s), 4/5 VUs, 29 complete and 0 interrupted iterations
+default   [  23% ] 4/5 VUs  08.0s/35.0s
+
+running (0m09.0s), 4/5 VUs, 37 complete and 0 interrupted iterations
+default   [  26% ] 4/5 VUs  09.0s/35.0s
+
+running (0m10.0s), 4/5 VUs, 45 complete and 0 interrupted iterations
+default   [  29% ] 4/5 VUs  10.0s/35.0s
+
+running (0m11.0s), 5/5 VUs, 52 complete and 0 interrupted iterations
+default   [  31% ] 5/5 VUs  11.0s/35.0s
+
+running (0m12.0s), 5/5 VUs, 58 complete and 0 interrupted iterations
+default   [  34% ] 5/5 VUs  12.0s/35.0s
+
+running (0m13.0s), 5/5 VUs, 60 complete and 0 interrupted iterations
+default   [  37% ] 5/5 VUs  13.0s/35.0s
+
+running (0m14.0s), 5/5 VUs, 66 complete and 0 interrupted iterations
+default   [  40% ] 5/5 VUs  14.0s/35.0s
+
+running (0m15.0s), 5/5 VUs, 72 complete and 0 interrupted iterations
+default   [  43% ] 5/5 VUs  15.0s/35.0s
+
+running (0m16.0s), 5/5 VUs, 82 complete and 0 interrupted iterations
+default   [  46% ] 5/5 VUs  16.0s/35.0s
+
+running (0m17.0s), 5/5 VUs, 92 complete and 0 interrupted iterations
+default   [  49% ] 5/5 VUs  17.0s/35.0s
+
+running (0m18.0s), 5/5 VUs, 99 complete and 0 interrupted iterations
+default   [  51% ] 5/5 VUs  18.0s/35.0s
+
+running (0m19.0s), 5/5 VUs, 109 complete and 0 interrupted iterations
+default   [  54% ] 5/5 VUs  19.0s/35.0s
+
+running (0m20.0s), 5/5 VUs, 117 complete and 0 interrupted iterations
+default   [  57% ] 5/5 VUs  20.0s/35.0s
+
+running (0m21.0s), 5/5 VUs, 127 complete and 0 interrupted iterations
+default   [  60% ] 5/5 VUs  21.0s/35.0s
+
+running (0m22.0s), 5/5 VUs, 137 complete and 0 interrupted iterations
+default   [  63% ] 5/5 VUs  22.0s/35.0s
+
+running (0m23.0s), 5/5 VUs, 146 complete and 0 interrupted iterations
+default   [  66% ] 5/5 VUs  23.0s/35.0s
+
+running (0m24.0s), 5/5 VUs, 155 complete and 0 interrupted iterations
+default   [  69% ] 5/5 VUs  24.0s/35.0s
+
+running (0m25.0s), 5/5 VUs, 165 complete and 0 interrupted iterations
+default   [  71% ] 5/5 VUs  25.0s/35.0s
+
+running (0m26.0s), 5/5 VUs, 175 complete and 0 interrupted iterations
+default   [  74% ] 5/5 VUs  26.0s/35.0s
+
+running (0m27.0s), 5/5 VUs, 183 complete and 0 interrupted iterations
+default   [  77% ] 5/5 VUs  27.0s/35.0s
+
+running (0m28.0s), 5/5 VUs, 192 complete and 0 interrupted iterations
+default   [  80% ] 5/5 VUs  28.0s/35.0s
+
+running (0m29.0s), 5/5 VUs, 202 complete and 0 interrupted iterations
+default   [  83% ] 5/5 VUs  29.0s/35.0s
+
+running (0m30.0s), 5/5 VUs, 212 complete and 0 interrupted iterations
+default   [  86% ] 5/5 VUs  30.0s/35.0s
+
+running (0m31.0s), 5/5 VUs, 222 complete and 0 interrupted iterations
+default   [  89% ] 5/5 VUs  31.0s/35.0s
+
+running (0m32.0s), 4/5 VUs, 231 complete and 0 interrupted iterations
+default   [  91% ] 4/5 VUs  32.0s/35.0s
+
+running (0m33.0s), 3/5 VUs, 238 complete and 0 interrupted iterations
+default   [  94% ] 3/5 VUs  33.0s/35.0s
+
+running (0m34.0s), 2/5 VUs, 243 complete and 0 interrupted iterations
+default   [  97% ] 2/5 VUs  34.0s/35.0s
+
+running (0m35.0s), 1/5 VUs, 245 complete and 0 interrupted iterations
+default   [ 100% ] 1/5 VUs  35.0s/35.0s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1.0' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<1500' p(95)=255.62ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 492     14.039576/s
+    checks_succeeded...: 100.00% 492 out of 492
+    checks_failed......: 0.00%   0 out of 492
+
+    ✓ status is 200
+    ✓ executed on worker
+
+    HTTP
+    http_req_duration..............: avg=74.86ms  min=20.33ms  med=29.46ms  max=1.29s p(90)=56.42ms  p(95)=255.62ms
+      { expected_response:true }...: avg=74.86ms  min=20.33ms  med=29.46ms  max=1.29s p(90)=56.42ms  p(95)=255.62ms
+    http_req_failed................: 0.00%  0 out of 246
+    http_reqs......................: 246    7.019788/s
+
+    EXECUTION
+    iteration_duration.............: avg=575.69ms min=521.37ms med=530.35ms max=1.8s  p(90)=557.51ms p(95)=756.68ms
+    iterations.....................: 246    7.019788/s
+    vus............................: 1      min=1        max=5
+    vus_max........................: 5      min=5        max=5
+
+    NETWORK
+    data_received..................: 187 kB 5.3 kB/s
+    data_sent......................: 58 kB  1.6 kB/s
+
+
+
+
+running (0m35.0s), 0/5 VUs, 246 complete and 0 interrupted iterations
+default ✓ [ 100% ] 0/5 VUs  35s
+PASS: k6 smoke test passed (summary exported to <local path>)

@@ -1,0 +1,37 @@
+=== D3 (Provider drift) | mode=k3d phase=both | 2026-12-10T09:38:41Z ===
+--- [D3/k3d/reproduce] Injecting EVAL_SCENARIO=drift ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+eval_baseline_pass_rate - eval_pass_rate: [{"metric":{"container":"eval-gate","endpoint":"metrics","instance":"10.42.0.17:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-595888c597-6rk25","scenario":"drift","service":"eval-gate","suite":"golden"},"value":[1796895609.914,"0.09999999999999998"]}]
+[
+  {
+    "alertname": "EvalPassRateDrift",
+    "state": "firing",
+    "labels": {
+      "alertname": "EvalPassRateDrift",
+      "container": "eval-gate",
+      "endpoint": "metrics",
+      "instance": "10.42.0.17:9464",
+      "job": "eval-gate",
+      "namespace": "eval-gate",
+      "pod": "eval-gate-595888c597-6rk25",
+      "scenario": "drift",
+      "service": "eval-gate",
+      "severity": "warning",
+      "suite": "golden"
+    }
+  }
+]
+PASS: D3 k3d reproduce verified provider drift metric and EvalPassRateDrift alert.
+--- [D3/k3d/fix] Restoring EVAL_SCENARIO=baseline ---
+deployment.apps/eval-gate env updated
+Waiting for deployment "eval-gate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "eval-gate" rollout to finish: 1 old replicas are pending termination...
+deployment "eval-gate" successfully rolled out
+eval_gate_status: [{"metric":{"__name__":"eval_gate_status","container":"eval-gate","endpoint":"metrics","instance":"10.42.0.18:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-84fc9689f-hfd5v","scenario":"baseline","service":"eval-gate","suite":"golden"},"value":[1796895654.099,"1"]}]
+drift: [{"metric":{"container":"eval-gate","endpoint":"metrics","instance":"10.42.0.18:9464","job":"eval-gate","namespace":"eval-gate","pod":"eval-gate-84fc9689f-hfd5v","scenario":"baseline","service":"eval-gate","suite":"golden"},"value":[1796895654.114,"0"]}]
+PASS: D3 k3d fix verified drift resolved and eval_gate_status==1.
+exit=0

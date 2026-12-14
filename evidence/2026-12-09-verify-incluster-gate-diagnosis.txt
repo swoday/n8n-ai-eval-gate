@@ -1,0 +1,19 @@
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=4ms, p95=102ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | FAIL   | 19       | 102      | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: FAIL
+gate_exit=1
+The maintainer in-cluster baseline (9 Dec, 09:23:17 GMT): recorded inside pod eval-gate (cpu limit 500m) with gate baseline --cases; stderr:
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=4ms, p95=79ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+Wrote baseline /tmp/b/baseline.json: cases=20, pass_rate=1, p95=79ms, cost=$0.0002219

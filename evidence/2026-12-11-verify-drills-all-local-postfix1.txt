@@ -1,0 +1,297 @@
+== 2026-12-11 10:11:32 GMT MODE=local bash scripts/drills/all.sh
+============================================================
+Running Drill D1 (MODE=local, PHASE=both)
+============================================================
+=== D1 (Silent prompt regression) | mode=local phase=both | 2026-12-11T10:11:32Z ===
+--- [D1/local/reproduce] Running prompt-regression scenario ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0001967, p50=3ms, p95=31ms
+Graded 20 cases: 16 passed, 4 failed (pass_rate=0.8000, min=0)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=4, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+mock-provider listening on http://127.0.0.1:34155 (scenario=prompt-regression, drop_subworkflow_context=false)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.8      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.8      | drop <= 0.02
+p95_latency_ms         | PASS   | 39       | 31       | <= 78ms
+cost_usd               | PASS   | 0.0002219 | 0.0001967 | <= $0.000333
+run_budget_usd         | PASS   | 0.01     | 0.0001967 | <= $0.01
+judge_failed           | PASS   | 0        | 0        | <= 0
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | FAIL   | sha256:2590239af35d | sha256:e7deaf6875d4 | exact match
+Drift check (pass_rate_drop): baseline=1 current=0.8 drift=0.2 (max 0.02)
+Prompt hash (CHANGED): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:e7deaf6875d4f0d564db5beb2f7058023b2cb7cb12ec0e11e1e5287c6a921d0a
+Flipped pass->fail (4): g11, g12, g13, g14
+Overall Gate: FAIL
+PASS: D1 local reproduce detected silent prompt regression (g11..g14 flipped, prompt hash changed).
+--- [D1/local/fix] Restoring baseline prompt ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=32ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 39       | 32       | <= 78ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+run_budget_usd         | PASS   | 0.01     | 0.0002219 | <= $0.01
+judge_failed           | PASS   | 0        | 0        | <= 0
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | PASS   | sha256:2590239af35d | sha256:2590239af35d | exact match
+Drift check (pass_rate_drop): baseline=1 current=1 drift=0 (max 0.02)
+Prompt hash (MATCH): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b
+Flipped pass->fail (0): none
+Overall Gate: PASS
+PASS: D1 local fix verified baseline passes gate.
+============================================================
+Running Drill D2 (MODE=local, PHASE=both)
+============================================================
+=== D2 (Judge bias (slot A and length bias)) | mode=local phase=both | 2026-12-11T10:11:34Z ===
+--- [D2/local/reproduce] Running naive judge protocol under position-bias and length-bias ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=31ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=position-bias, protocol=naive, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=1)
+DRILL FAULT ACTIVE: judge_naive_protocol (protocol=naive; single AB call without BA swap or length probe)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+Judged 6/20 cases (mode=length-bias, protocol=naive, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=1)
+DRILL FAULT ACTIVE: judge_naive_protocol (protocol=naive; single AB call without BA swap or length probe)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+PASS: D2 local reproduce showed naive protocol hides position-bias and length-bias.
+--- [D2/local/fix] Enabling swap+length-probe judge protocol ---
+Judged 6/20 cases (mode=position-bias, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=0, fail=0, ties=6, queued=6, slot_a_win_ratio=1)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 39       | 31       | <= 78ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+run_budget_usd         | PASS   | 0.01     | 0.0002219 | <= $0.01
+judge_failed           | PASS   | 0        | 0        | <= 0
+judge_ties             | FAIL   | 0        | 6        | <= 0
+human_queue_size       | FAIL   | 0        | 6        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | PASS   | sha256:2590239af35d | sha256:2590239af35d | exact match
+Drift check (pass_rate_drop): baseline=1 current=1 drift=0 (max 0.02)
+Prompt hash (MATCH): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b
+Flipped pass->fail (0): none
+Overall Gate: FAIL
+Judged 6/20 cases (mode=length-bias, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=0, fail=0, ties=6, queued=6, slot_a_win_ratio=0.5)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 39       | 31       | <= 78ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+run_budget_usd         | PASS   | 0.01     | 0.0002219 | <= $0.01
+judge_failed           | PASS   | 0        | 0        | <= 0
+judge_ties             | FAIL   | 0        | 6        | <= 0
+human_queue_size       | FAIL   | 0        | 6        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | PASS   | sha256:2590239af35d | sha256:2590239af35d | exact match
+Drift check (pass_rate_drop): baseline=1 current=1 drift=0 (max 0.02)
+Prompt hash (MATCH): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b
+Flipped pass->fail (0): none
+Overall Gate: FAIL
+PASS: D2 local fix verified swap+length-probe catches position-bias and length-bias and fails gate.
+============================================================
+Running Drill D3 (MODE=local, PHASE=both)
+============================================================
+=== D3 (Provider drift) | mode=local phase=both | 2026-12-11T10:11:35Z ===
+--- [D3/local/reproduce] Running serve + CLI gate on scenario=drift ---
+DRILL FAULT ACTIVE: provider_drift (scenario=drift; simulating provider snapshot drift)
+serve gate FAIL (scenario=drift): pass_rate_min baseline=1 current=0.9 threshold=>= 0.95; pass_rate_drop baseline=1 current=0.9 threshold=drop <= 0.02; judge_failed baseline=0 current=1 threshold=<= 0; flipped=g04,g08
+eval-runner serve listening on http://127.0.0.1:35031 (scenario=drift, judge_mode=fair, judge_protocol=swap, retry_policy=safe, drop_subworkflow_context=false, interval=60s)
+eval_pass_rate{scenario="drift",suite="golden"} 0.9
+eval_baseline_pass_rate{scenario="drift",suite="golden"} 1
+eval_gate_status{scenario="drift",suite="golden"} 0
+eval_drill_fault{fault="provider_drift"} 1
+metrics: baseline=1, current=0.9, drift=0.1000
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002095, p50=3ms, p95=31ms
+Graded 20 cases: 18 passed, 2 failed (pass_rate=0.9000, min=0)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=2, code_fail_judge_calls=0, pass=5, fail=1, ties=0, queued=0, slot_a_win_ratio=0.5)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.9      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.9      | drop <= 0.02
+p95_latency_ms         | PASS   | 39       | 31       | <= 78ms
+cost_usd               | PASS   | 0.0002219 | 0.0002095 | <= $0.000333
+run_budget_usd         | PASS   | 0.01     | 0.0002095 | <= $0.01
+judge_failed           | FAIL   | 0        | 1        | <= 0
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | PASS   | sha256:2590239af35d | sha256:2590239af35d | exact match
+Drift check (pass_rate_drop): baseline=1 current=0.9 drift=0.1 (max 0.02)
+Prompt hash (MATCH): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b
+Flipped pass->fail (2): g04, g08
+Judge failed (1): g16
+Overall Gate: FAIL
+Error: dataset_sha256_mismatch: run.json has sha256:6904f3714e9054ec5fde08be00512b4cfaaf21bce960a13ad44b0662be85f264, --cases "<local path>" has sha256:62172035becb67f7751c58ec879f81e95e658af65ea750e65bc498b0eca8536e
+PASS: D3 local reproduce verified provider drift detection and dataset_sha256 fail-safe.
+--- [D3/local/fix] Restoring baseline scenario ---
+fix metrics: eval_pass_rate=1, eval_gate_status=1
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=34ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 39       | 34       | <= 78ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+run_budget_usd         | PASS   | 0.01     | 0.0002219 | <= $0.01
+judge_failed           | PASS   | 0        | 0        | <= 0
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | PASS   | sha256:2590239af35d | sha256:2590239af35d | exact match
+Drift check (pass_rate_drop): baseline=1 current=1 drift=0 (max 0.02)
+Prompt hash (MATCH): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b
+Flipped pass->fail (0): none
+Overall Gate: PASS
+PASS: D3 local fix verified baseline recovery (pass_rate=1, gate=PASS).
+============================================================
+Running Drill D4 (MODE=local, PHASE=both)
+============================================================
+=== D4 (Provider outage timeouts and retry storm) | mode=local phase=both | 2026-12-11T10:11:36Z ===
+--- [D4/local/reproduce] Running outage scenario with retry-policy=storm ---
+Ran 20 cases: 4 ok, 16 errors, cost=$0.0121327, p50=27ms, p95=863ms
+DRILL FAULT ACTIVE: retry_storm (policy=storm; retries=6, backoff=0ms, circuit_breaker=off, budget=unbounded)
+{
+  "endpoint": "http://127.0.0.1:40839/v1/respond",
+  "started_at": "2026-12-11T10:11:37.459Z",
+  "ended_at": "2026-12-11T10:11:41.825Z",
+  "duration_ms": 4366,
+  "cases": 20,
+  "succeeded": 4,
+  "errors": 16,
+  "circuit_opened": false,
+  "tokens": {
+    "input": 7659,
+    "output": 28417,
+    "total": 36076
+  },
+  "cost_usd": 0.0121327,
+  "pricing_note": "mock (synthetic rate table, $0 real spend; no live model calls)",
+  "latency_ms": {
+    "p50": 27,
+    "p95": 863
+  },
+  "dataset_sha256": "sha256:6904f3714e9054ec5fde08be00512b4cfaaf21bce960a13ad44b0662be85f264",
+  "prompt_hash": "sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b",
+  "retry_policy": "storm",
+  "max_run_cost_usd": null,
+  "budget_exceeded": false,
+  "attempts": {
+    "total": 116,
+    "ok": 4,
+    "error": 112,
+    "retries": 96,
+    "by_outcome": {
+      "ok": 4,
+      "http_503": 49,
+      "http_504": 63
+    }
+  }
+}
+Captured OTLP gen_ai.chat spans during retry storm: 116
+PASS: D4 local reproduce verified retry storm amplifies attempts, cost, and OTLP spans.
+--- [D4/local/fix] Running outage scenario with retry-policy=safe and max-run-cost-usd=0.01 ---
+Ran 20 cases: 3 ok, 17 errors, cost=$0.0009787, p50=418ms, p95=864ms
+{
+  "endpoint": "http://127.0.0.1:35563/v1/respond",
+  "started_at": "2026-12-11T10:11:42.477Z",
+  "ended_at": "2026-12-11T10:11:44.627Z",
+  "duration_ms": 2150,
+  "cases": 20,
+  "succeeded": 3,
+  "errors": 17,
+  "circuit_opened": true,
+  "tokens": {
+    "input": 667,
+    "output": 2280,
+    "total": 2947
+  },
+  "cost_usd": 0.0009787,
+  "pricing_note": "mock (synthetic rate table, $0 real spend; no live model calls)",
+  "latency_ms": {
+    "p50": 418,
+    "p95": 864
+  },
+  "dataset_sha256": "sha256:6904f3714e9054ec5fde08be00512b4cfaaf21bce960a13ad44b0662be85f264",
+  "prompt_hash": "sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b",
+  "retry_policy": "safe",
+  "max_run_cost_usd": 0.01,
+  "budget_exceeded": false,
+  "attempts": {
+    "total": 23,
+    "ok": 3,
+    "error": 20,
+    "retries": 13,
+    "by_outcome": {
+      "ok": 3,
+      "http_503": 15,
+      "http_504": 5
+    }
+  }
+}
+Cost comparison: storm=$0.0121327 vs safe=$0.0009787
+PASS: D4 local fix verified safe retry policy bounds cost and trips circuit breaker/budget.
+============================================================
+Running Drill D5 (MODE=local, PHASE=both)
+============================================================
+=== D5 (Trace gap (sub-workflow span missing context)) | mode=local phase=both | 2026-12-11T10:11:44Z ===
+--- [D5/local/reproduce] Running mock-provider with MOCK_DROP_SUBWORKFLOW_CONTEXT=1 ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=4ms, p95=35ms
+DRILL FAULT ACTIVE: drop_subworkflow_context (MOCK_DROP_SUBWORKFLOW_CONTEXT active; omitting traceparent on subworkflow hop)
+mock-provider listening on http://127.0.0.1:37783 (scenario=baseline, drop_subworkflow_context=true)
+Trace Check (otlp): traces=21, total_spans=81, orphan_traces=20
+Sub-workflow spans (n8n.subworkflow.classify): total=20, linked=0, orphan=20, all_linked=false
+  trace=fcd986bacc98ca7a19db1f3442851066 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=b6bc054067acf20b5a04af52fb0e2524 spans=61 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=0/0 orphan=false
+  trace=9dbbcd21f08b010b93596ef7ea3d40f0 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=f73175f9804d90893226a0515fddc116 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=f1aad01e75180564253e2bae6201f4b1 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=915fe0cd40813cdc4b9e9e9729694b47 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=6e722107936ef5f8495c1f15f62bf34a spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=e27eafdd63c5435471aa27ea27e00c46 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=9538ff75289742cfb9537252cbf9216f spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=d78730ec0323740f1572a1e4ffa8b88b spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=4c0fb3ab47e1ef06bf7773e087bb62b4 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=83f501093c5a92b70aa79dd3c8a95932 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=8614313638d16eec8f830f3102e2e090 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=9d1736fee359651e8cb195cf0ff2a3dd spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=d2bb954e47631825ca6da9e1ae9127cb spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=1c2dc138d7de2717147525c485a43906 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=3d22af276cda2ae0a6d5caf2fc8a754a spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=896701a0504cdd470662e697a8bee9fe spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=2c2345576aaa5cbfdfc9f2023e13714a spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=e77006a53ffce3293b188fd60497c439 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+  trace=53adc322075ae9927cc537061ef76c31 spans=1 services=[n8n-mock-workflow] roots=[n8n-mock-workflow:n8n.subworkflow.classify] sub_linked=0/1 orphan=true
+PASS: D5 local reproduce detected orphan sub-workflow traces.
+--- [D5/local/fix] Running mock-provider with traceparent propagation restored ---
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=3ms, p95=33ms
+Trace Check (otlp): traces=1, total_spans=81, orphan_traces=0
+Sub-workflow spans (n8n.subworkflow.classify): total=20, linked=20, orphan=0, all_linked=true
+  trace=0bd3daade1a62d44bca33ed0505290c1 spans=81 services=[n8n-ai-eval-gate,n8n-mock-workflow] roots=[n8n-ai-eval-gate:eval.run] sub_linked=20/20 orphan=false
+PASS: D5 local fix verified all sub-workflow spans are linked.
+
+=== Drill Regression Summary (MODE=local, PHASE=both) ===
+Drill | Reproduce | Fix  | Exit
+------+-----------+------+-----
+D1    | PASS      | PASS | 0   
+D2    | PASS      | PASS | 0   
+D3    | PASS      | PASS | 0   
+D4    | PASS      | PASS | 0   
+D5    | PASS      | PASS | 0   
+== exit 0

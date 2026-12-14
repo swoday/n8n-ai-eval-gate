@@ -1,0 +1,5 @@
+The maintainer independent Jaeger span-tree check 09:25:25 GMT
+["n8n-ai-eval-gate","jaeger-all-in-one"]
+{"traceID":"505cd1297dcd454cae3f69de3713fc97","spans":67,"roots":["eval.run"],"ops":{"eval.case":20,"eval.grader":20,"eval.judge":6,"eval.run":1,"gen_ai.chat":20},"orphan_parent_refs":0}
+{"traceID":"4279d72dfcc407329a28a18f8e85cc2f","spans":67,"roots":["eval.run"],"ops":{"eval.case":20,"eval.grader":20,"eval.judge":6,"eval.run":1,"gen_ai.chat":20},"orphan_parent_refs":0}
+{"traceID":"907c628053d8ef3d08faf28639b9d5a8","spans":67,"roots":["eval.run"],"ops":{"eval.case":20,"eval.grader":20,"eval.judge":6,"eval.run":1,"gen_ai.chat":20},"orphan_parent_refs":0}

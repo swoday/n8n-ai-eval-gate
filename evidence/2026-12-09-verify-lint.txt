@@ -1,0 +1,6 @@
+$ npm run lint  (2026-12-09 09:16:43 GMT)
+
+> n8n-ai-eval-gate@0.1.0 lint
+> eslint .
+
+exit=0

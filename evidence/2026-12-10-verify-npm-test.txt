@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  14 passed (14)
+      Tests  65 passed (65)
+   Start at  09:35:16
+   Duration  4.87s (tests 96%, import 3%, transform 1%)
+
+exit=0

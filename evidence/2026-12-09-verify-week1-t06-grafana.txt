@@ -1,0 +1,43 @@
+=== t06-grafana: 2026-12-09T09:29:21Z ===
+Starting port-forward for svc/kube-prometheus-stack-grafana (127.0.0.1:13000:80)...
+Grafana port-forward ready on attempt 2/45.
+
+--- [1/5] Checking GET /api/health ---
+{
+  "database": "ok",
+  "version": "13.3.2",
+  "commit": "bd754986872f554d30a147ebd605a7fe15881a28"
+}
+
+--- [2/5] Checking GET /api/datasources ---
+Found Prometheus datasource uid=prometheus
+
+--- [3/5] Querying Prometheus through Grafana datasource proxy (uid=prometheus, up to 30s) ---
+>> query: up{job=~".*n8n.*"} (attempt 1/15, HTTP 200)
+  status=success, series=3
+  n8n-worker-845cf8788f-pdz9h: 1
+  n8n-worker-845cf8788f-tgs6t: 1
+  n8n-main-7f89449fdc-kfqjt: 1
+>> query: n8n_queue_job_dequeued_total (attempt 1/15, HTTP 200)
+  status=success, series=2
+  n8n-worker-845cf8788f-tgs6t: 117
+  n8n-worker-845cf8788f-pdz9h: 86
+>> query: n8n_process_resident_memory_bytes (attempt 1/15, HTTP 200)
+  status=success, series=3
+  n8n-worker-845cf8788f-tgs6t: 323801088
+  n8n-worker-845cf8788f-pdz9h: 327909376
+  n8n-main-7f89449fdc-kfqjt: 456642560
+
+--- [4/5] Checking GET /api/search?query=n8n ---
+Found dashboard uid=n8n-queue-mode title='n8n Queue Mode'
+
+--- [5/5] Checking GET /api/dashboards/uid/n8n-queue-mode ---
+Dashboard n8n-queue-mode loaded with 6 panels:
+  [1] n8n Workers Up
+  [2] n8n Main Up
+  [3] Active & Waiting Queue Jobs
+  [4] Queue Job Rates (Enqueued / Dequeued / Completed / Failed)
+  [5] Main + Worker Resident Memory (RSS)
+  [6] Node.js Event Loop Lag (p99)
+
+PASS: t06-grafana verified Grafana /api/health, Prometheus datasource (prometheus), 3 proxied PromQL queries, and dashboard n8n-queue-mode (6 panels)

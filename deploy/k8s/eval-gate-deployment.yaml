@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eval-gate
+  namespace: eval-gate
+  labels:
+    app.kubernetes.io/name: eval-gate
+    app.kubernetes.io/part-of: n8n-ai-eval-gate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eval-gate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eval-gate
+        app.kubernetes.io/part-of: n8n-ai-eval-gate
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: eval-gate
+          image: n8n-ai-eval-gate:dev
+          imagePullPolicy: Never
+          args:
+            - "node"
+            - "dist/cli.js"
+            - "serve"
+            - "--port"
+            - "9464"
+            - "--interval-s"
+            - "15"
+            - "--dataset"
+            - "/app/datasets/golden.jsonl"
+            - "--baseline"
+            - "/app/baseline/baseline-k3d.json"
+            - "--contract"
+            - "/app/judge/contract.json"
+          ports:
+            - name: metrics
+              containerPort: 9464
+              protocol: TCP
+          env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector.eval-gate:4318
+            - name: EVAL_SCENARIO
+              value: baseline
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 192Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}

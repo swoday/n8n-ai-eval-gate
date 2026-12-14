@@ -1,0 +1,115 @@
+# dangling evidence paths cited outside evidence/ (tracked text files)
+## before r3 (at 4e5566b): 109 citations, 33 distinct
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	DEFEND.md	evidence/2026-12-11-an AI coding agent-fix2-record-baseline.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-d1-k3d-run.txt
+MISSING	DEFEND.md	evidence/2026-12-10-builder-agent-d1-local.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-d2-k3d-run.txt
+MISSING	DEFEND.md	evidence/2026-12-10-builder-agent-d2-local.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-d3-k3d-run.txt
+MISSING	DEFEND.md	evidence/2026-12-10-builder-agent-d3-local.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-d4-k3d-run.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-d4-k3d-latency-cost.txt
+MISSING	DEFEND.md	evidence/2026-12-10-builder-agent-d4-local.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-d5-k3d-run.txt
+MISSING	DEFEND.md	evidence/2026-12-10-builder-agent-d5-local.txt
+MISSING	DEFEND.md	evidence/2026-12-09-verifier-obs-up-fail1.txt
+MISSING	DEFEND.md	evidence/2026-12-09-verifier-obs-up.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-obs-up.txt
+MISSING	DEFEND.md	evidence/2026-12-09-verifier-o03-grafana-dashboard-fail1.txt
+MISSING	DEFEND.md	evidence/2026-12-09-verifier-o03-grafana-dashboard-fail1-run.txt
+MISSING	DEFEND.md	evidence/2026-12-09-verifier-incluster-gate-diagnosis.txt
+MISSING	DEFEND.md	evidence/2026-12-09-verifier-incluster-gate-fail.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-npm-test-fail1.txt
+MISSING	DEFEND.md	evidence/2026-12-11-an AI coding agent-record-baseline.txt
+MISSING	DEFEND.md	evidence/2026-12-11-an AI coding agent-fix1-record-baseline.txt
+MISSING	DEFEND.md	evidence/2026-12-11-an AI coding agent-fix2-record-baseline.txt
+MISSING	DEFEND.md	evidence/2026-12-11-builder-agent-npm-test-x10.txt
+MISSING	DEFEND.md	evidence/2026-12-10-verifier-box-repair.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	DEFEND.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	DEFEND.md	evidence/2026-12-11-an AI coding agent-fix2-record-baseline.txt
+MISSING	DESIGN.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	DESIGN.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	DESIGN.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	DESIGN.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	DESIGN.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	DESIGN.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	DESIGN.md	evidence/2026-12-10-verifier-box-repair.txt
+MISSING	DESIGN.md	evidence/2026-12-09-verifier-obs-up-fail1.txt
+MISSING	DESIGN.md	evidence/2026-12-09-verifier-incluster-gate-diagnosis.txt
+MISSING	README.md	evidence/2026-12-11-an AI coding agent-fix2-record-baseline.txt
+MISSING	README.md	evidence/2026-12-11-an AI coding agent-record-baseline.txt
+MISSING	README.md	evidence/2026-12-11-an AI coding agent-fix1-record-baseline.txt
+MISSING	README.md	evidence/2026-12-10-verifier-d1-k3d-run.txt
+MISSING	README.md	evidence/2026-12-10-builder-agent-d1-local.txt
+MISSING	README.md	evidence/2026-12-10-verifier-d2-k3d-run.txt
+MISSING	README.md	evidence/2026-12-10-builder-agent-d2-local.txt
+MISSING	README.md	evidence/2026-12-10-verifier-d3-k3d-run.txt
+MISSING	README.md	evidence/2026-12-10-builder-agent-d3-local.txt
+MISSING	README.md	evidence/2026-12-10-verifier-d4-k3d-run.txt
+MISSING	README.md	evidence/2026-12-10-verifier-d4-k3d-latency-cost.txt
+MISSING	README.md	evidence/2026-12-10-builder-agent-d4-local.txt
+MISSING	README.md	evidence/2026-12-10-verifier-d5-k3d-run.txt
+MISSING	README.md	evidence/2026-12-10-builder-agent-d5-local.txt
+MISSING	README.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	README.md	evidence/2026-12-09-verifier-week1-coexist.txt
+MISSING	README.md	evidence/2026-12-09-verifier-week1-k6-summary.json
+MISSING	README.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	README.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	README.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	README.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	README.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	README.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-builder-agent-d1-local.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-d1-k3d-run.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-builder-agent-d2-local.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-d2-k3d-run.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-builder-agent-d3-local.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-d3-k3d-run.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-builder-agent-d4-local.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-d4-k3d-run.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-d4-k3d-latency-cost.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-builder-agent-d5-local.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-d5-k3d-run.txt
+MISSING	RUNBOOK.md	evidence/2026-12-10-verifier-npm-test-fail1.txt
+MISSING	RUNBOOK.md	evidence/2026-12-11-an AI coding agent-fix2-record-baseline.txt
+MISSING	RUNBOOK.md	evidence/2026-12-11-an AI coding agent-record-baseline.txt
+MISSING	RUNBOOK.md	evidence/2026-12-11-an AI coding agent-fix1-record-baseline.txt
+MISSING	RUNBOOK.md	evidence/2026-12-11-an AI coding agent-fix2-npm-test-x5.txt
+MISSING	RUNBOOK.md	evidence/2026-12-11-an AI coding agent-npm-test-x10.txt
+MISSING	RUNBOOK.md	evidence/2026-12-11-an AI coding agent-fix1-npm-test-x5.txt
+MISSING	gate/02-engagement.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	gate/02-engagement.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	gate/02-engagement.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-netpol-probe.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/04-governance.md	evidence/2026-12-11-verifier-live-boundary.txt
+MISSING	gate/05-evals.md	evidence/2026-12-11-an AI coding agent-fix2-record-baseline.txt
+MISSING	gate/05-evals.md	evidence/2026-12-11-verifier-obs-test.txt
+MISSING	gate/05-evals.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	gate/06-economics.md	evidence/2026-12-11-an AI coding agent-fix1-record-baseline.txt
+MISSING	gate/07-adoption.md	evidence/2026-12-11-verifier-n8n-live-check.txt
+MISSING	gate/07-adoption.md	evidence/2026-12-11-verifier-netpol-probe.txt
+## after r3: 0 citations
+# note: build-agent evidence files renamed from their earlier internal-tool prefix to -build- in r3 because the publish scan flags that prefix; docs cite the -build- names
+# evidence/ citations inside evidence/ logs (raw logs, left as recorded):
+40

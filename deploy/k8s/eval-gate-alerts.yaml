@@ -1,0 +1,45 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: eval-gate-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+    app.kubernetes.io/name: eval-gate
+    app.kubernetes.io/part-of: n8n-ai-eval-gate
+spec:
+  groups:
+    - name: eval-gate.rules
+      rules:
+        - alert: EvalPassRateDrift
+          expr: (eval_baseline_pass_rate - eval_pass_rate) > 0.03
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Eval pass rate drifted below baseline ({{ $labels.suite }}/{{ $labels.scenario }})"
+            description: "Current eval pass rate dropped more than 3 percentage points below baseline for {{ $labels.suite }}/{{ $labels.scenario }}."
+        - alert: EvalGateFailing
+          expr: eval_gate_status == 0
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Eval gate is failing ({{ $labels.suite }}/{{ $labels.scenario }})"
+            description: "eval_gate_status has been 0 for at least 2 minutes for {{ $labels.suite }}/{{ $labels.scenario }}."
+        - alert: EvalRunCostHigh
+          expr: eval_run_cost_usd > 0.005
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Eval run cost exceeded threshold ({{ $labels.suite }}/{{ $labels.scenario }})"
+            description: "eval_run_cost_usd exceeded 0.005 USD for {{ $labels.suite }}/{{ $labels.scenario }}."
+        - alert: EvalRetryStorm
+          expr: sum by (suite, scenario) (rate(eval_retries_total[2m])) > 2
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High retry rate detected in eval gate ({{ $labels.suite }}/{{ $labels.scenario }})"
+            description: "Retry rate exceeded 2/s over 2m for {{ $labels.suite }}/{{ $labels.scenario }}."

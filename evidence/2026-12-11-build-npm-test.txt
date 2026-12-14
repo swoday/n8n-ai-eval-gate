@@ -1,0 +1,16 @@
+
+> n8n-ai-eval-gate@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+
+ Test Files  16 passed (16)
+      Tests  77 passed (77)
+   Start at  09:16:38
+   Duration  5.03s (tests 96%, import 3%, transform 1%)
+

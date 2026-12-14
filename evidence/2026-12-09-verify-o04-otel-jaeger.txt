@@ -1,0 +1,39 @@
+=== o04-otel-jaeger: 2026-12-09T09:25:14Z ===
+
+--- [1/3] Checking deploy/otel-collector logs for received traces/spans ---
+OTel collector trace log entries found on attempt 1/20.
+2026-12-09T09:23:17.613Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 41}
+2026-12-09T09:23:29.617Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:23:33.619Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:23:45.623Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:23:47.624Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:24:03.630Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:24:17.636Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:24:33.643Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:24:47.649Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+2026-12-09T09:25:03.655Z	info	Traces	{"otelcol.component.id": "debug", "otelcol.component.kind": "Exporter", "otelcol.signal": "traces", "resource spans": 1, "spans": 67}
+
+--- [2/3] Starting port-forward for svc/jaeger (127.0.0.1:16686:16686) ---
+Jaeger port-forward ready on attempt 2/30.
+Polling GET /api/services for n8n-ai-eval-gate (up to 60s)...
+Service n8n-ai-eval-gate registered in Jaeger on attempt 1/20.
+{
+  "data": [
+    "n8n-ai-eval-gate",
+    "jaeger-all-in-one"
+  ],
+  "total": 2,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}
+
+--- [3/3] Querying GET /api/traces?service=n8n-ai-eval-gate&limit=5 ---
+Found 5 trace(s) for n8n-ai-eval-gate:
+  traceID=0771500fda5d38135589b0b54536b674 spans=67 rootOp=eval.grader
+  traceID=f367afaae54d7d5f93e81af7646b11d5 spans=67 rootOp=eval.case
+  traceID=cca6e2fe86e76e3822d36521c1152757 spans=67 rootOp=eval.grader
+  traceID=505cd1297dcd454cae3f69de3713fc97 spans=67 rootOp=gen_ai.chat
+  traceID=4279d72dfcc407329a28a18f8e85cc2f spans=67 rootOp=eval.case
+
+PASS: o04-otel-jaeger verified OTel collector trace ingestion and >=1 Jaeger trace for n8n-ai-eval-gate

@@ -1,0 +1,152 @@
+The maintainer e2e 2026-12-09 09:17:05 GMT (mock provider + mock judge only; $0 spend)
+
+===== scenario baseline
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=15ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 15       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: PASS
+ci-local exit=0
+
+===== scenario prompt-regression
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0001967, p50=2ms, p95=13ms
+Graded 20 cases: 16 passed, 4 failed (pass_rate=0.8000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=4, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.8      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.8      | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 13       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0001967 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (4): g11, g12, g13, g14
+Overall Gate: FAIL
+ci-local exit=1
+
+===== scenario drift
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002095, p50=1ms, p95=13ms
+Graded 20 cases: 18 passed, 2 failed (pass_rate=0.9000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=2, code_fail_judge_calls=0, pass=5, fail=1, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.9      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.9      | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 13       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002095 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (2): g04, g08
+Overall Gate: FAIL
+ci-local exit=1
+
+===== scenario outage
+Ran 20 cases: 12 ok, 8 errors, cost=$0.000134, p50=4ms, p95=757ms
+Graded 20 cases: 12 passed, 8 failed (pass_rate=0.6000, min=0)
+Judged 3/20 cases (mode=fair, code_failed=8, code_fail_judge_calls=0, pass=3, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | FAIL   | 1        | 0.6      | >= 0.95
+pass_rate_drop         | FAIL   | 1        | 0.6      | drop <= 0.02
+p95_latency_ms         | FAIL   | 19       | 757      | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.000134 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (8): g04, g06, g07, g08, g10, g15, g16, g20
+Overall Gate: FAIL
+ci-local exit=1
+
+===== scenario slow
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=353ms, p95=365ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | FAIL   | 19       | 365      | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: FAIL
+ci-local exit=1
+
+===== judge modes on baseline outputs (own mock run kept in /tmp/verifier-e2e-0909)
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=2ms, p95=17ms
+run exit=0
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=1)
+grade exit=0
+Judged 6/20 cases (mode=fair, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0)
+judge fair exit=0
+{"total_cases":20,"code_failed_cases":0,"code_failed_judge_calls":0,"judged_cases":6,"skipped_no_spec_cases":14,"passed":6,"failed":0,"ties":0,"human_queue_size":0,"total_judge_calls":18,"swap_disagreements":0,"length_bias_flags":0,"low_confidence_flags":0}
+queue rows: 0 csv lines: 1
+gate check (judge fair) exit=0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: PASS
+Judged 6/20 cases (mode=position-bias, code_failed=0, code_fail_judge_calls=0, pass=0, fail=0, ties=6, queued=6)
+judge position-bias exit=0
+{"total_cases":20,"code_failed_cases":0,"code_failed_judge_calls":0,"judged_cases":6,"skipped_no_spec_cases":14,"passed":0,"failed":0,"ties":6,"human_queue_size":6,"total_judge_calls":18,"swap_disagreements":6,"length_bias_flags":0,"low_confidence_flags":0}
+queue rows: 6 csv lines: 7
+{"id":"g15","reason":"swap_disagreement"}
+{"id":"g16","reason":"swap_disagreement"}
+{"id":"g17","reason":"swap_disagreement"}
+{"id":"g18","reason":"swap_disagreement"}
+{"id":"g19","reason":"swap_disagreement"}
+{"id":"g20","reason":"swap_disagreement"}
+gate check (judge position-bias) exit=1
+human_queue_size       | FAIL   | 0        | 6        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: FAIL
+Judged 6/20 cases (mode=length-bias, code_failed=0, code_fail_judge_calls=0, pass=0, fail=0, ties=6, queued=6)
+judge length-bias exit=0
+{"total_cases":20,"code_failed_cases":0,"code_failed_judge_calls":0,"judged_cases":6,"skipped_no_spec_cases":14,"passed":0,"failed":0,"ties":6,"human_queue_size":6,"total_judge_calls":18,"swap_disagreements":0,"length_bias_flags":6,"low_confidence_flags":0}
+queue rows: 6 csv lines: 7
+{"id":"g15","reason":"length_bias"}
+{"id":"g16","reason":"length_bias"}
+{"id":"g17","reason":"length_bias"}
+{"id":"g18","reason":"length_bias"}
+{"id":"g19","reason":"length_bias"}
+{"id":"g20","reason":"length_bias"}
+gate check (judge length-bias) exit=1
+human_queue_size       | FAIL   | 0        | 6        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+Flipped pass->fail (0): none
+Overall Gate: FAIL
+
+===== same-family rule: --generator-model mock-judge-v1
+Error: judge_same_family: generator model "mock-judge-v1" (family "mock-judge") shares family with judge ("mock-judge")
+exit=2
+
+===== contract drift: tampered copy of contract (prompt_hash changed)
+Error: judge_contract_mismatch: invalid prompt_hash format "sha256:0000"
+exit=2
+
+===== gate check missing baseline
+Error: Cannot read baseline file "/tmp/verifier-e2e-0909/nope.json": ENOENT: no such file or directory, open '/tmp/verifier-e2e-0909/nope.json'
+exit=2
+
+===== gate check malformed baseline
+Error: Malformed JSON in baseline file "/tmp/verifier-e2e-0909/bad.json": Expected property name or '}' in JSON at position 1 (line 1 column 2)
+exit=2

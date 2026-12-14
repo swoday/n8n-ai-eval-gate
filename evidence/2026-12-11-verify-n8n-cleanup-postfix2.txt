@@ -1,0 +1,12 @@
+== 2026-12-11 10:35:32 GMT the maintainer manual cleanup after n8n-live-check-postfix2 rc=1 (cleanup used the terminating pre-restart pod name)
+NAME                        READY   STATUS    RESTARTS   AGE
+n8n-main-65f75bc498-697jt   1/1     Running   0          99s
+current pod n8n-main-65f75bc498-697jt
+evalSupportClassifier01|support classifier (eval target)
+-- unpublish
+Unpublishing workflow with ID: evalSupportClassifier01
+Workflow unpublished successfully
+A running n8n applies this change shortly. If n8n is stopped, it applies the change when it starts.
+unpublish rc=0
+-- active after
+== end

@@ -1,0 +1,19 @@
+Ran 20 cases: 20 ok, 0 errors, cost=$0.0002219, p50=4ms, p95=40ms
+Graded 20 cases: 20 passed, 0 failed (pass_rate=1.0000, min=0)
+Judged 6/20 cases (mode=fair, protocol=swap, code_failed=0, code_fail_judge_calls=0, pass=6, fail=0, ties=0, queued=0, slot_a_win_ratio=0.5)
+Gate Check Results:
+Check                  | Status | Baseline | Current  | Threshold
+-----------------------+--------+----------+----------+-------------------------
+pass_rate_min          | PASS   | 1        | 1        | >= 0.95
+pass_rate_drop         | PASS   | 1        | 1        | drop <= 0.02
+p95_latency_ms         | PASS   | 19       | 40       | <= 50ms
+cost_usd               | PASS   | 0.0002219 | 0.0002219 | <= $0.000333
+judge_ties             | PASS   | 0        | 0        | <= 0
+human_queue_size       | PASS   | 0        | 0        | <= 0
+judge_contract         | PASS   | support-reply-v1 | support-reply-v1 | exact match
+prompt_hash            | PASS   | sha256:2590239af35d | sha256:2590239af35d | exact match
+Drift check (pass_rate_drop): baseline=1 current=1 drift=0 (max 0.02)
+Prompt hash (MATCH): baseline=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b current=sha256:2590239af35dbb4413e5470787537f987534321d3e464e7ef51200820adae74b
+Flipped pass->fail (0): none
+Overall Gate: PASS
+exit=0

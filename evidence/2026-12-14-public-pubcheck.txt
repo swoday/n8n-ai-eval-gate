@@ -1,0 +1,19 @@
+== shared pubcheck rc=1 (report file evidence/*-public-pubcheck.txt is excluded from its own scan: it quotes the hits)
+./src/judge/families.ts:21:  "gemini-2.0-flash": "google",
+./src/judge/families.ts:22:  "gemini-2.5-pro": "google",
+
+PUBCHECK FAIL: 2 lines, files: 0
+== allow-listed hits (reason: model-family table is product data): 2
+./src/judge/families.ts:21:  "gemini-2.0-flash": "google",
+./src/judge/families.ts:22:  "gemini-2.5-pro": "google",
+== unexplained needle hits: 0
+
+== flagged file names: 0
+
+== email-like strings (non-example): 0
+
+== token/secret patterns: 0
+
+== internal absolute paths (incl. answer-key): 0
+
+PUBLIC CHECK PASS: 0 unexplained hits

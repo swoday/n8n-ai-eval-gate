@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 <local path>
+
+DRILL FAULT ACTIVE: prompt_regression (scenario=prompt-regression; using prompt v2 without refusal rule)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=position-bias)
+DRILL FAULT ACTIVE: judge_bias_mode (mode=length-bias)
+ ❯ test/ciLocal.e2e.test.ts (2 tests | 1 failed) 3500ms
+   ❯ scripts/ci-local.sh end-to-end (2)
+     × passes with exit code 0 and Overall Gate: PASS on baseline scenario 2348ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/ciLocal.e2e.test.ts > scripts/ci-local.sh end-to-end > passes with exit code 0 and Overall Gate: PASS on baseline scenario
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/ciLocal.e2e.test.ts:41:22
+     39|   it("passes with exit code 0 and Overall Gate: PASS on baseline scena…
+     40|     const res = await runCiLocal("baseline");
+     41|     expect(res.code).toBe(0);
+       |                      ^
+     42|     expect(res.stdout).toContain("Overall Gate: PASS");
+     43|   }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  1 failed | 64 passed (65)
+   Start at  09:31:58
+   Duration  5.98s (tests 95%, import 4%, transform 1%)
+
+exit=1
